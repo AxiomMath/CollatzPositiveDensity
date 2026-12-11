@@ -39,9 +39,9 @@ namespace CollatzPosDens
 theorem ROmega_value_o : ROmega .o = 43475248943194066943754 := by
   rw [ROmega_o_eq_div, Vstar_o]
 
-/-- The far-gap scale at the bootstrap index: `R_Ω(b) = 45 V_*(b) = 23139810`. -/
+/-- The far-gap scale at the bootstrap index: `R_Ω(b) = 55 V_*(b) = 2521227115`. -/
 @[collatz_pos_dens "lem_s02_ROmega_value"]
-theorem ROmega_value_b : ROmega .b = 23139810 := by
+theorem ROmega_value_b : ROmega .b = 2521227115 := by
   rw [ROmega_b, Vstar_b]
 
 end CollatzPosDens

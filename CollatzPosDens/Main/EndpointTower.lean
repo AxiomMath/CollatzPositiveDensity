@@ -15,7 +15,7 @@ public import CollatzPosDens.Main.CountSuperset
 /-!
 # The endpoint theorem with the tower constants
 
-Let `D_A = 2 ^ 2 ^ 2 ^ 163` be the tower constant (`towerConstant`) and `κ_t = 25/11` the target
+Let `D_A = 2 ^ 2 ^ 2 ^ 146` be the tower constant (`towerConstant`) and `κ_t = 25/11` the target
 exponent (`targetExp`). For every natural number `t` with `3 ∤ t` and every `N`, at least
 `⌊N / (t ^ κ_t D_A)⌋₊` of the odd integers `n ∈ {0, …, N - 1}` reach `t` within
 `⌊(1046/100) log(n/t)⌋₊` Collatz steps and reach the odd part `t / 2^{v₂(t)}` of `t` within

@@ -73,13 +73,16 @@ theorem eventCoeff_o_eq (i : ℕ) : eventCoeff .o i = (77 / 100) ^ i := thetaEn_
 /-- The event coefficient `η_3(b) = b_*²`. -/
 @[simp] theorem eventCoeff_b_three : eventCoeff .b 3 = stageRate ^ 2 := rfl
 
+/-- The event coefficient `η_4(b) = b_*³`. -/
+@[simp] theorem eventCoeff_b_four : eventCoeff .b 4 = stageRate ^ 3 := rfl
+
 /-- The terminal event coefficient at the original index: `η_{r_*(o)}(o) = (77/100)^10`. -/
 theorem eventCoeff_rStar_o : eventCoeff .o (rStar .o) = (77 / 100) ^ 10 := by
   rw [rStar_o, eventCoeff_o_eq]
 
-/-- The terminal event coefficient at the bootstrap index: `η_{r_*(b)}(b) = b_*²`. -/
-theorem eventCoeff_rStar_b : eventCoeff .b (rStar .b) = stageRate ^ 2 := by
-  rw [rStar_b, eventCoeff_b_three]
+/-- The terminal event coefficient at the bootstrap index: `η_{r_*(b)}(b) = b_*³`. -/
+theorem eventCoeff_rStar_b : eventCoeff .b (rStar .b) = stageRate ^ 3 := by
+  rw [rStar_b, eventCoeff_b_four]
 
 /-- The event coefficients are positive. -/
 theorem eventCoeff_pos (ι : FIndex) (i : ℕ) : 0 < eventCoeff ι i := by

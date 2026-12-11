@@ -219,13 +219,13 @@ private theorem exp_neg_two_mul_div_le_of_le {ω : ℝ} (hω : 4096 ≤ ω) :
 @[collatz_pos_dens "lem_c3_future_mass"]
 theorem tsum_c3PaidPassage_lt_stageRate {n : ℕ} {ξ : ResidueGroup n} {e : ℤ × ℤ}
     (hξ : IsResidueUnit ξ) (he : e ∈ bkPoints) (hb : BkBlack n ξ (epsStar : ℝ) e)
-    (hgap : 4096 ≤ trGap n ξ (epsStar : ℝ) e) :
+    (hgap : 6144 ≤ trGap n ξ (epsStar : ℝ) e) :
     ∑' x : ℤ × ℤ, c3PaidPassage n ξ e x < ENNReal.ofReal (stageRate : ℝ) := by
   rw [tsum_c3PaidPassage_eq]
   obtain ⟨ω, hω⟩ : ∃ ω : ℕ, (ω : ℤ) = trGap n ξ (epsStar : ℝ) e :=
     ⟨_, Int.toNat_of_nonneg (by omega)⟩
   rw [← hω, Int.toNat_natCast]
-  have hω4096 : 4096 ≤ ω := by omega
+  have hω4096 : 6144 ≤ ω := by omega
   have hz : (0 : ℝ) ≤ zStar := by exact_mod_cast zStar_nonneg
   set d : List (List ℤ × ℤ) → ℝ := fun π ↦ Real.exp (-(zStar : ℝ) * trCount n ξ e π π.length)
     with hd
@@ -286,8 +286,8 @@ theorem tsum_c3PaidPassage_lt_stageRate {n : ℕ} {ξ : ResidueGroup n} {e : ℤ
   -- the deficit collected by the rows
   set E : ℝ := Real.exp (-(2 * (ω : ℝ) / 289)) with hE
   set Y : ℝ := √(2 * (3 * (ω : ℝ) - 46)) with hY
-  have hωR : (4096 : ℝ) ≤ ω := by exact_mod_cast hω4096
-  have hY156 : (156 : ℝ) ≤ Y := Real.le_sqrt_of_sq_le (by nlinarith)
+  have hωR : (6144 : ℝ) ≤ ω := by exact_mod_cast hω4096
+  have hY156 : (19176 / 100 : ℝ) ≤ Y := Real.le_sqrt_of_sq_le (by nlinarith)
   have hY0 : 0 < Y := by linarith
   have hrow : ∀ c ∈ Icc (2 : ℤ) 16, ∀ o ∈ Icc (1 : ℤ) c,
       ((1 - c3H17Mean c o s : ℚ) : ℝ) / 4 - (c3H17Range c o s : ℝ) / Y - E ≤
@@ -345,12 +345,12 @@ theorem tsum_c3PaidPassage_lt_stageRate {n : ℕ} {ξ : ResidueGroup n} {e : ℤ
       _ ≤ _ := sum_le_sum fun c hc ↦ mul_le_mul_of_nonneg_left (sum_le_sum (hrow c hc))
             (varpi_nonneg c)
   -- the final numerical comparison
-  have hE40 : E ≤ 1 / 2 ^ 40 := exp_neg_two_mul_div_le_of_le hωR
+  have hE40 : E ≤ 1 / 2 ^ 40 := exp_neg_two_mul_div_le_of_le (by linarith)
   have hD0 : (0 : ℝ) ≤ (c3H17Delta s : ℝ) := by exact_mod_cast c3H17Delta_nonneg s
-  have hDY : (c3H17Delta s : ℝ) / Y ≤ (c3H17Delta s : ℝ) / 156 :=
+  have hDY : (c3H17Delta s : ℝ) / Y ≤ (c3H17Delta s : ℝ) / (19176 / 100) :=
     div_le_div_of_nonneg_left hD0 (by norm_num) hY156
-  have hfin : 1 - (c3H17S s : ℝ) / 4 + (c3H17Delta s : ℝ) / 156 + 65459 / 16384 * (1 / 2 ^ 40) <
-      (stageRate : ℝ) := by
+  have hfin : 1 - (c3H17S s : ℝ) / 4 + (c3H17Delta s : ℝ) / (19176 / 100) +
+      65459 / 16384 * (1 / 2 ^ 40) < (stageRate : ℝ) := by
     have h := c3H17S_c3H17Delta_eq hs7
     rw [stageRate_cast]
     split_ifs at h with h17

@@ -16,7 +16,7 @@ public import CollatzPosDens.StoppingTrace.TrLemma79
 Fix a level `n`, put `J = ⌊n/2⌋` and fix a unit `ξ ∈ G_n`; "black" refers to `(n, ξ, ε_*)`. For
 a starting point `o ∈ 𝒫`, `N ∈ ℕ` with `j(o) + N > J`, and integers `d ≥ 1` and `k ≥ 0`,
 ```
-∑_{β ∈ 𝔅^N} bw^⊗(β) 𝒵^{4096,d}_{k,d}(o, β) ≤ max(b_*, (77/100)^d)^k,
+∑_{β ∈ 𝔅^N} bw^⊗(β) 𝒵^{6144,d}_{k,d}(o, β) ≤ max(b_*, (77/100)^d)^k,
 ```
 where `𝒵^{G,d}_{k,t}` is the discount at the end of the stages and `b_* = 333407/10⁶`.
 
@@ -26,7 +26,7 @@ lying in the set `𝒰(o)` of first-stop lists. Restarting the stopping sequence
 `c = 0`) leaves the stage end index unchanged and factors
 `𝒵(o, β) = e^{-γ_* N^*(o, u; q)} 𝒵(x_q(o, u), β_{[q+1,N]})`, the point `x_q(o, u)` being black.
 Splitting the sum over `β` at `q`, the inner sum is the stopped-stage mass
-`𝓜^{4096,d}_{k,d}(x_q(o, u))`
+`𝓜^{6144,d}_{k,d}(x_q(o, u))`
 (`CollatzPosDens.tsum_trListWeight_mul_trStageMoment_eq_trStageMass`), at most
 `max(b_*, (77/100)^d)^k` (`CollatzPosDens.trStageMass_le` with `t = d`); the factor `e^{-γ_* N^*}`
 is at most `1`, and `𝒰(o)` is prefix-free with lists of length at most `J`, so its total weight is
@@ -189,7 +189,7 @@ theorem tsum_trListWeight_mul_trStageMoment_of_mem_trFirstStopSet_le (hξ : IsRe
     ∑' f : {f : List (List ℤ × ℤ) // f.length = b ∧ ∀ x ∈ f, x.2 ∈ ({4, 5} : Set ℤ)},
         ENNReal.ofReal (trListWeight u) * ENNReal.ofReal (trListWeight f.1) *
           (ENNReal.ofReal (Real.exp (-((gammaStar : ℝ) * trCount n ξ o u u.length))) *
-            ENNReal.ofReal (trStageMoment n ξ 4096 d k d (trPath o u u.length) f.1)) ≤
+            ENNReal.ofReal (trStageMoment n ξ 6144 d k d (trPath o u u.length) f.1)) ≤
       ENNReal.ofReal (trListWeight u) *
         ENNReal.ofReal (max (stageRate : ℝ) ((77 / 100) ^ d) ^ k) := by
   have hg := trPath_bkJ_sub_bkJ_ge o u (Nat.zero_le u.length)
@@ -200,7 +200,7 @@ theorem tsum_trListWeight_mul_trStageMoment_of_mem_trFirstStopSet_le (hξ : IsRe
           ENNReal.ofReal (Real.exp (-((gammaStar : ℝ) * trCount n ξ o u u.length))) *
           ∑' f : {f : List (List ℤ × ℤ) // f.length = b ∧ ∀ x ∈ f, x.2 ∈ ({4, 5} : Set ℤ)},
             ENNReal.ofReal (trListWeight f.1) *
-              ENNReal.ofReal (trStageMoment n ξ 4096 d k d (trPath o u u.length) f.1) := by
+              ENNReal.ofReal (trStageMoment n ξ 6144 d k d (trPath o u u.length) f.1) := by
         rw [← ENNReal.tsum_mul_left]
         exact tsum_congr fun f => by ring
     _ ≤ ENNReal.ofReal (trListWeight u) * 1 *
@@ -208,7 +208,7 @@ theorem tsum_trListWeight_mul_trStageMoment_of_mem_trFirstStopSet_le (hξ : IsRe
         gcongr
         · refine ENNReal.ofReal_le_one.2 (Real.exp_le_one_iff.2 (neg_nonpos.2 ?_))
           exact mul_nonneg (by exact_mod_cast gammaStar_pos.le) (trCount_nonneg _ _ _)
-        · rw [tsum_trListWeight_mul_trStageMoment_eq_trStageMass 4096 d k d hxP hblack
+        · rw [tsum_trListWeight_mul_trStageMoment_eq_trStageMass 6144 d k d hxP hblack
             (by push_cast at hN; omega)]
           exact trStageMass_full_le hξ hxP hblack hd k
     _ = _ := by rw [mul_one]
@@ -224,7 +224,7 @@ theorem tsum_trListWeight_mul_ite_trFirstStopSet_trStageMoment_le (hξ : IsResid
           (if trSublist β.1 1 q ∈ trFirstStopSet n ξ (epsStar : ℝ) o
           then ENNReal.ofReal
               (Real.exp (-((gammaStar : ℝ) * trCount n ξ o (trSublist β.1 1 q) q))) *
-            ENNReal.ofReal (trStageMoment n ξ 4096 d k d (trPath o (trSublist β.1 1 q) q)
+            ENNReal.ofReal (trStageMoment n ξ 6144 d k d (trPath o (trSublist β.1 1 q) q)
               (trSublist β.1 (q + 1) (q + b)))
           else 0) ≤
       ∑' u : {u : List (List ℤ × ℤ) // u.length = q ∧ ∀ x ∈ u, x.2 ∈ ({4, 5} : Set ℤ)},
@@ -235,7 +235,7 @@ theorem tsum_trListWeight_mul_ite_trFirstStopSet_trStageMoment_le (hξ : IsResid
   refine le_of_eq_of_le (tsum_trListWeight_trSublist {c : List ℤ × ℤ | c.2 ∈ ({4, 5} : Set ℤ)}
     q b fun u f => if u ∈ trFirstStopSet n ξ (epsStar : ℝ) o then
       ENNReal.ofReal (Real.exp (-((gammaStar : ℝ) * trCount n ξ o u q))) *
-        ENNReal.ofReal (trStageMoment n ξ 4096 d k d (trPath o u q) f) else 0) ?_
+        ENNReal.ofReal (trStageMoment n ξ 6144 d k d (trPath o u q) f) else 0) ?_
   refine ENNReal.tsum_le_tsum fun u => ?_
   obtain ⟨u, hul, -⟩ := u
   subst hul
@@ -246,14 +246,14 @@ theorem tsum_trListWeight_mul_ite_trFirstStopSet_trStageMoment_le (hξ : IsResid
 
 /-- **Discounted stages from any starting point.** Let `ξ ∈ G_n` be a unit, `o ∈ 𝒫`, `N ∈ ℕ`
 with `j(o) + N > ⌊n/2⌋`, and `d ≥ 1`, `k ≥ 0` integers. Then
-`∑_{β ∈ 𝔅^N} bw^⊗(β) 𝒵^{4096,d}_{k,d}(o, β) ≤ max(b_*, (77/100)^d)^k`. -/
+`∑_{β ∈ 𝔅^N} bw^⊗(β) 𝒵^{6144,d}_{k,d}(o, β) ≤ max(b_*, (77/100)^d)^k`. -/
 @[collatz_pos_dens "lem_c3_stage_trace"]
 theorem tsum_trListWeight_mul_trStageMoment_le (hξ : IsResidueUnit ξ) {o : ℤ × ℤ}
     (ho : o ∈ bkPoints) {N : ℕ} (hN : ((n / 2 : ℕ) : ℤ) < bkJ o + N) {d : ℕ} (hd : 1 ≤ d)
     (k : ℕ) :
     ∑' β : {β : List (List ℤ × ℤ) // β.length = N ∧ ∀ b ∈ β, b.2 ∈ ({4, 5} : Set ℤ)},
         ENNReal.ofReal (trListWeight β.1) *
-          ENNReal.ofReal (trStageMoment n ξ 4096 d k d o β.1) ≤
+          ENNReal.ofReal (trStageMoment n ξ 6144 d k d o β.1) ≤
       ENNReal.ofReal (max (stageRate : ℝ) ((77 / 100) ^ d) ^ k) := by
   classical
   set C := ENNReal.ofReal (max (stageRate : ℝ) ((77 / 100) ^ d) ^ k)
@@ -272,7 +272,7 @@ theorem tsum_trListWeight_mul_trStageMoment_le (hξ : IsResidueUnit ξ) {o : ℤ
           if trSublist β.1 1 q ∈ U
           then ENNReal.ofReal
               (Real.exp (-((gammaStar : ℝ) * trCount n ξ o (trSublist β.1 1 q) q))) *
-            ENNReal.ofReal (trStageMoment n ξ 4096 d k d (trPath o (trSublist β.1 1 q) q)
+            ENNReal.ofReal (trStageMoment n ξ 6144 d k d (trPath o (trSublist β.1 1 q) q)
               (trSublist β.1 (q + 1) N))
           else 0 := by
         rw [← Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]

@@ -27,12 +27,11 @@ of the Fourier prefactor satisfies `log₂ B_F(o) < 351`, so `B_F(o) < 2^351`, a
 `126 · 2^351 + 105 ≤ 2^365`.
 
 At the bootstrap index, `𝔐_b(x) = 18 B_F(b) x^{-a} (u_b log x + v_b) + w x^{-2}` with
-`a = a_mx(b) = 29/20`, the same argument gives
-$$\mathfrak M_{\mathrm b}(x) \le 2^{96}\, x^{-a_{\mathrm{mx}}(\mathrm b)} \log x.$$
-Here `u_b < 8.5794562` and `v_b < 6.24902664`, so
-`u_b log x + v_b ≤ (u_b + 3 v_b / 160) log x ≤ 8.7 log x` from `log x ≥ 160/3`, and
-`log₂ B_F(b) < 88.1188851177` gives `B_F(b)^2 < 2^177`, hence `B_F(b) < 1.42 · 2^88`; finally,
-with `w_b ≤ 92`, `18 · 8.7 · 1.42 · 2^88 + 92 ≤ 2^96`.
+`a = a_mx(b) = 199/100`, the same argument gives
+$$\mathfrak M_{\mathrm b}(x) \le 2^{156}\, x^{-a_{\mathrm{mx}}(\mathrm b)} \log x.$$
+Here `u_b log x + v_b ≤ (u_b + 3 v_b / 160) log x ≤ 8.7 log x` from `log x ≥ 160/3`, and
+`log₂ B_F(b) < 147.3581445776` gives `B_F(b)^2 < 2^295`, hence `B_F(b) < 1.42 · 2^147`; finally,
+with `w_b ≤ 92`, `18 · 8.7 · 1.42 · 2^147 + 92 ≤ 2^156`.
 
 ## Main results
 
@@ -40,7 +39,7 @@ with `w_b ≤ 92`, `18 · 8.7 · 1.42 · 2^88 + 92 ≤ 2^96`.
 * `CollatzPosDens.mxProfile_o_le_two_pow_mul`: for `x ≥ n₀`,
   `𝔐_o(x) ≤ 2^365 x^{-a_mx(o)} log x`.
 * `CollatzPosDens.mxProfile_b_le_two_pow_mul`: for `x ≥ n₀`,
-  `𝔐_b(x) ≤ 2^96 x^{-a_mx(b)} log x`.
+  `𝔐_b(x) ≤ 2^156 x^{-a_mx(b)} log x`.
 
 ## References
 
@@ -96,9 +95,9 @@ theorem mxProfile_o_le_two_pow_mul {x : ℝ} (hx : (mxGateLevel : ℝ) ≤ x) :
     _ = 2 ^ 365 * t * log x := (mul_assoc _ _ _).symm
 
 /-- A power bound for the bootstrap propagation mixing profile: for every real `x ≥ n₀`,
-`𝔐_b(x) ≤ 2^96 x^{-a_mx(b)} log x`. -/
+`𝔐_b(x) ≤ 2^156 x^{-a_mx(b)} log x`. -/
 theorem mxProfile_b_le_two_pow_mul {x : ℝ} (hx : (mxGateLevel : ℝ) ≤ x) :
-    mxProfile .b x ≤ 2 ^ 96 * x ^ (-(amix .b : ℝ)) * log x := by
+    mxProfile .b x ≤ 2 ^ 156 * x ^ (-(amix .b : ℝ)) * log x := by
   have hlog : (160 / 3 : ℝ) ≤ log x := le_log_of_two_pow_eighty_le hx
   replace hx : (2 : ℝ) ^ 80 ≤ x := by rw [mxGateLevel_def, Nat.cast_pow] at hx; exact_mod_cast hx
   have hx1 : 1 ≤ x := le_trans (by norm_num) hx
@@ -119,24 +118,24 @@ theorem mxProfile_b_le_two_pow_mul {x : ℝ} (hx : (mxGateLevel : ℝ) ≤ x) :
       have := mul_le_mul_of_nonneg_left hlog (by positivity : 0 ≤ 3 / 160 * bootV .b)
       linarith
     nlinarith
-  -- `B_F(b)^2 < 2^177 = 2 (2^88)^2`, from `log₂ B_F(b) < 88.1188851177`
-  have hB2 : fourierPrefactor .b ^ 2 < 2 * ((2 : ℝ) ^ 88) ^ 2 := by
+  -- `B_F(b)^2 < 2^295 = 2 (2^147)^2`, from `log₂ B_F(b) < 147.3581445776`
+  have hB2 : fourierPrefactor .b ^ 2 < 2 * ((2 : ℝ) ^ 147) ^ 2 := by
     have h := logb_two_fourierPrefactor_mem_b.2
-    have h' : logb 2 (fourierPrefactor .b ^ 2) < (177 : ℕ) := by
+    have h' : logb 2 (fourierPrefactor .b ^ 2) < (295 : ℕ) := by
       rw [logb_pow]; push_cast
-      linarith [show (881188851177 / 10 ^ 10 : ℝ) < 177 / 2 by norm_num]
+      linarith [show (1473581445776 / 10 ^ 10 : ℝ) < 295 / 2 by norm_num]
     rw [logb_lt_iff_lt_rpow (by norm_num) (by positivity), rpow_natCast] at h'
     rw [← pow_mul, ← pow_succ']
     exact h'
-  have hP92 : (92 : ℝ) ≤ 2 ^ 88 :=
+  have hP92 : (92 : ℝ) ≤ 2 ^ 147 :=
     le_trans (by norm_num : (92 : ℝ) ≤ 2 ^ 7) (pow_le_pow_right₀ (by norm_num) (by norm_num))
   have hw : (bootW : ℝ) ≤ 92 := by rw [bootW_cast]; norm_num
   have hw0 : (0 : ℝ) ≤ bootW := by rw [bootW_cast]; norm_num
-  -- `2^96 = 2^8 · 2^88`, without evaluating the large powers
-  have hc : 18 * fourierPrefactor .b * (87 / 10) + bootW ≤ (2 : ℝ) ^ 96 := by
-    have hsplit : (2 : ℝ) ^ 96 = 2 ^ 8 * 2 ^ 88 := by rw [← pow_add]
+  -- `2^156 = 2^9 · 2^147`, without evaluating the large powers
+  have hc : 18 * fourierPrefactor .b * (87 / 10) + bootW ≤ (2 : ℝ) ^ 156 := by
+    have hsplit : (2 : ℝ) ^ 156 = 2 ^ 9 * 2 ^ 147 := by rw [← pow_add]
     rw [hsplit]
-    generalize (2 : ℝ) ^ 88 = P at hB2 hP92 ⊢
+    generalize (2 : ℝ) ^ 147 = P at hB2 hP92 ⊢
     have hB : fourierPrefactor .b ≤ 142 / 100 * P := by nlinarith
     norm_num
     linarith
@@ -145,7 +144,7 @@ theorem mxProfile_b_le_two_pow_mul {x : ℝ} (hx : (mxGateLevel : ℝ) ≤ x) :
       ≤ 18 * fourierPrefactor .b * t * (87 / 10 * log x) + bootW * (t * log x) := by
         gcongr; linarith
     _ = (18 * fourierPrefactor .b * (87 / 10) + bootW) * (t * log x) := by ring
-    _ ≤ 2 ^ 96 * (t * log x) := mul_le_mul_of_nonneg_right hc htL0
-    _ = 2 ^ 96 * t * log x := (mul_assoc _ _ _).symm
+    _ ≤ 2 ^ 156 * (t * log x) := mul_le_mul_of_nonneg_right hc htL0
+    _ = 2 ^ 156 * t * log x := (mul_assoc _ _ _).symm
 
 end CollatzPosDens

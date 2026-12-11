@@ -13,12 +13,12 @@ public import CollatzPosDens.FirstCrossing.PhRatio
 /-!
 # Room below the conductor
 
-With the growth ratio `𝗀 = 101/100` and the generation threshold `N_* = 9853`, we have
+With the growth ratio `𝗀 = 101/100` and the generation threshold `N_* = 8667`, we have
 `1668728 · 𝗀 ^ N_* < q_*`.
 
-Indeed `1668728 · 𝗀 ^ N_* = 1668728 · 101 ^ 9853 / 100 ^ 9853`, and `q_* = d` for the explicit
-49-digit integer `d` of `CollatzPosDens.conductor_value`. The exact integer comparison
-`1668728 · 101 ^ 9853 < d · 100 ^ 9853` proves the claim.
+Indeed `1668728 · 𝗀 ^ N_* = 1668728 · 101 ^ 8667 / 100 ^ 8667`, and `q_* = d` for the explicit
+44-digit integer `d` of `CollatzPosDens.conductor_value`. The exact integer comparison
+`1668728 · 101 ^ 8667 < d · 100 ^ 8667` proves the claim.
 
 ## Main results
 
@@ -27,8 +27,8 @@ Indeed `1668728 · 𝗀 ^ N_* = 1668728 · 101 ^ 9853 / 100 ^ 9853`, and `q_* = 
 ## Implementation notes
 
 The integer comparison is checked once by kernel evaluation in `ℕ` (GMP-accelerated); it is
-strict because `5` does not divide `1668728 · 101 ^ 9853`, so the product is not an integer
-multiple of `100 ^ 9853` and the ceiling `q_*` is never attained.
+strict because `5` does not divide `1668728 · 101 ^ 8667`, so the product is not an integer
+multiple of `100 ^ 8667` and the ceiling `q_*` is never attained.
 -/
 
 @[expose] public section
@@ -42,8 +42,8 @@ theorem logb_two_seedBound_gt :
     (1668728 : ℝ) * (growthRatio : ℝ) ^ generationThreshold < conductor := by
   rw [conductor_value, growthRatio_cast, generationThreshold_def, div_pow, ← mul_div_assoc,
     div_lt_iff₀ (by positivity)]
-  exact_mod_cast (by decide +kernel : 1668728 * 101 ^ 9853 <
-      (632239220553191787820523 * 10 ^ 25 +
-        3964253799528824016493120) * 100 ^ 9853)
+  exact_mod_cast (by decide +kernel : 1668728 * 101 ^ 8667 <
+      (4739495631491326086 * 10 ^ 25 +
+        987235056234671117946540) * 100 ^ 8667)
 
 end CollatzPosDens

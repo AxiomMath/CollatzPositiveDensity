@@ -35,16 +35,16 @@ namespace CollatzPosDens
 
 /-- The stopped-stage mass `b_* := 333407/10⁶ ∈ ℚ`. -/
 @[collatz_pos_dens "def_s02_bstar"]
-def stageRate : ℚ := 333407 / 10 ^ 6
+def stageRate : ℚ := 327455 / 10 ^ 6
 
 /-- The value of the stopped-stage mass. -/
 @[simp]
-theorem stageRate_eq : stageRate = 333407 / 10 ^ 6 := rfl
+theorem stageRate_eq : stageRate = 327455 / 10 ^ 6 := rfl
 
 /-- The value of the stopped-stage mass cast into a division ring of characteristic zero. -/
 theorem stageRate_cast {K : Type*} [DivisionRing K] [CharZero K] :
-    (stageRate : K) = 333407 / 10 ^ 6 := by
-  have h : stageRate = 333407 / 1000000 := by norm_num
+    (stageRate : K) = 327455 / 10 ^ 6 := by
+  have h : stageRate = 327455 / 1000000 := by norm_num
   rw [h]
   norm_num
 

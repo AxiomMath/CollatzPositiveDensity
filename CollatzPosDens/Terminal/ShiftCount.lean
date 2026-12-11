@@ -117,7 +117,7 @@ elements. -/
 theorem ncard_historyShift_image_lt {j : ℕ} (hj : covGen ≤ j) (X : ℝ) {t : ℤ}
     (hodd : Odd t) (ht : (targetFloor : ℤ) ≤ t) :
     (historyShift j X t '' centralHistories t j).Finite ∧
-      ((historyShift j X t '' centralHistories t j).ncard : ℝ) < (j : ℝ) ^ 2 / 82 := by
+      ((historyShift j X t '' centralHistories t j).ncard : ℝ) < (j : ℝ) ^ 2 / 79 := by
   have hle := encard_historyShift_image_le j X hodd ht
   have hfin : (historyShift j X t '' centralHistories t j).Finite :=
     Set.finite_of_encard_le_coe hle
@@ -131,6 +131,6 @@ theorem ncard_historyShift_image_lt {j : ℕ} (hj : covGen ≤ j) (X : ℝ) {t :
     push_cast at h'
     linarith
   exact hle'.trans_lt
-    (one_add_sum_cap_add_three_lt_sq_div_82 (selEnd_le_generationThreshold_range.2.trans hj))
+    (one_add_sum_cap_add_three_lt_sq_div_79 (selEnd_le_generationThreshold_range.2.trans hj))
 
 end CollatzPosDens

@@ -51,9 +51,9 @@ namespace CollatzPosDens
 @[collatz_pos_dens "lem_s02_width_gate"]
 theorem packWidth_add_Hpack_le (ι : FIndex) (i : ℕ) :
     packWidth ι i + Hpack ι ≤ 5 / 16 * aStar ι i := by
-  have hK : (268 : ℚ) ≤ Kstar ι i := by exact_mod_cast le_Kstar ι i
+  have hK : (260 : ℚ) ≤ Kstar ι i := by exact_mod_cast le_Kstar ι i
   have hp : (pInit ι : ℚ) ≤ schedule ι i := by exact_mod_cast pInit_le_schedule ι i
-  have hS : (268 : ℚ) * ((schedule ι i : ℚ) + 1) ≤ sStar ι i := by
+  have hS : (260 : ℚ) * ((schedule ι i : ℚ) + 1) ≤ sStar ι i := by
     rw [sStar_cast]
     exact mul_le_mul_of_nonneg_right hK (by positivity)
   have hb : (1 : ℚ) < bAn := by rw [bAn_eq]; norm_num

@@ -24,13 +24,13 @@ public import Mathlib.Data.Int.Interval
 
 Let `t` be an odd positive integer, `n ≥ generationThreshold` and `q ≤ 2 * scale n`. Then for
 every `y : ResidueGroup q`, writing `K_j = cap j` and `𝗀 = growthRatio`,
-$$3^q\,\mathrm{residueHistogram}(t, n, q, y) < \frac{97}{128}\cdot 37170\,\sqrt n\;
+$$3^q\,\mathrm{residueHistogram}(t, n, q, y) < \frac{97}{128}\cdot 37474\,\sqrt n\;
   \mathsf g^{n/2} \sum_{j<n}(K_j+3).$$
 
 Write `B' = ∑_{j < n} scale j` and `W' = ∑_{j < n} wd (scale j)`. Every word `w_j` of a central
 history has length within `wd (scale j)` of `scale j`, so the depth `historyDepth h` of a central
 history is one of the `2 W' + 1` integers of `[B' - W', B' + W']`, and
-`2 W' + 1 < 37170 √n 𝗀^{n/2}`. At each depth the valuation sums take at most `∑_{j<n} (K_j + 3)`
+`2 W' + 1 < 37474 √n 𝗀^{n/2}`. At each depth the valuation sums take at most `∑_{j<n} (K_j + 3)`
 values. Grouping the histories by the pair of their depth and valuation sum, and bounding each
 class by `97/128`, gives the claim.
 
@@ -73,12 +73,12 @@ theorem historyDepth_mem_Icc_of_mem_centralHistories {t : ℚ} {n : ℕ}
 
 /-- For an odd positive integer `t`, `n ≥ generationThreshold`, `q ≤ 2 * scale n` and
 `y : ResidueGroup q`, `3^q · residueHistogram t n q y` is less than
-`(97/128) · 37170 √n growthRatio^{n/2} ∑_{j<n} (cap j + 3)`. -/
+`(97/128) · 37474 √n growthRatio^{n/2} ∑_{j<n} (cap j + 3)`. -/
 @[collatz_pos_dens "lem_histogram_bound"]
 theorem three_pow_mul_residueHistogram_lt {t : ℤ} (hodd : Odd t) (ht : 0 < t) {n q : ℕ}
     (hn : generationThreshold ≤ n) (hq : q ≤ 2 * scale n) (y : ResidueGroup q) :
     (3 : ℝ) ^ q * residueHistogram t n q y <
-      97 / 128 * 37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
+      97 / 128 * 37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
         ∑ j ∈ Finset.range n, ((cap j : ℝ) + 3) := by
   classical
   set P : (Fin n → Word) → Prop := fun h =>
@@ -149,7 +149,7 @@ theorem three_pow_mul_residueHistogram_lt {t : ℤ} (hodd : Odd t) (ht : 0 < t) 
     rw [← Fin.sum_univ_eq_sum_range (fun j => (wd (scale j) : ℝ))]
     push_cast [Wn]
     rfl
-  have hW : 2 * (Wn : ℝ) + 1 < 37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
+  have hW : 2 * (Wn : ℝ) + 1 < 37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
     rw [hWeq]; exact two_mul_sum_wd_scale_add_one_lt hn
   have hS : (0 : ℝ) < Sn := by
     have : cap 0 + 3 ≤ Sn :=
@@ -161,9 +161,9 @@ theorem three_pow_mul_residueHistogram_lt {t : ℤ} (hodd : Odd t) (ht : 0 < t) 
   calc (3 : ℝ) ^ q * residueHistogram t n q y ≤ T.card * (97 / 128) := hHgT
     _ ≤ ((2 * Wn + 1) * Sn : ℕ) * (97 / 128) := by gcongr
     _ = 97 / 128 * (2 * (Wn : ℝ) + 1) * Sn := by push_cast; ring
-    _ < 97 / 128 * (37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2)) * Sn :=
+    _ < 97 / 128 * (37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2)) * Sn :=
         mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hW (by norm_num)) hS
-    _ = 97 / 128 * 37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
+    _ = 97 / 128 * 37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
           ∑ j ∈ Finset.range n, ((cap j : ℝ) + 3) := by
         rw [hSeq]
         ring

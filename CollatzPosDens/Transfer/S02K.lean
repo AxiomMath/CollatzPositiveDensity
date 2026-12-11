@@ -16,8 +16,8 @@ public import Mathlib.Tactic.NormNum.Basic
 
 For each Fourier parameter index `ι : FIndex` this file defines a sequence of positive natural
 numbers `Kstar ι i`, the size factors of the trace schedule. At `ι = .o` the first nine values are
-`4638, 1622, 1253, 971, 754, 587, 458, 359, 292`, and at `ι = .b` the first three values are
-`718, 268, 1024`; every later value is `2^30`. All values are at least `268`.
+`4638, 1622, 1253, 971, 754, 587, 458, 359, 292`, and at `ι = .b` the first four values are
+`1200, 460, 260, 1024`; every later value is `2^30`. All values are at least `260`.
 
 ## Main definitions
 
@@ -28,12 +28,11 @@ numbers `Kstar ι i`, the size factors of the trace schedule. At `ι = .o` the f
 * `CollatzPosDens.Kstar_o_eq_getD`, `CollatzPosDens.Kstar_b_eq_getD`: the size factors as list
   entries with default `2^30`.
 * `CollatzPosDens.Kstar_o_zero`, …, `CollatzPosDens.Kstar_o_eight` and
-  `CollatzPosDens.Kstar_b_zero`, `CollatzPosDens.Kstar_b_one`, `CollatzPosDens.Kstar_b_two`: the
-  values below `2^30`.
-* `CollatzPosDens.Kstar_o_of_nine_le`, `CollatzPosDens.Kstar_b_of_three_le`: the value `2^30` at
+  `CollatzPosDens.Kstar_b_zero`, …, `CollatzPosDens.Kstar_b_three`: the values below `2^30`.
+* `CollatzPosDens.Kstar_o_of_nine_le`, `CollatzPosDens.Kstar_b_of_four_le`: the value `2^30` at
   the remaining indices.
 * `CollatzPosDens.le_Kstar`, `CollatzPosDens.le_Kstar_o`, `CollatzPosDens.le_Kstar_b`,
-  `CollatzPosDens.Kstar_pos`: `268 ≤ Kstar ι i`, `292 ≤ Kstar .o i`, `268 ≤ Kstar .b i` and
+  `CollatzPosDens.Kstar_pos`: `260 ≤ Kstar ι i`, `292 ≤ Kstar .o i`, `260 ≤ Kstar .b i` and
   `0 < Kstar ι i`.
 
 ## Implementation notes
@@ -47,22 +46,22 @@ namespace CollatzPosDens
 
 /-- The size factors of the trace schedule at the Fourier parameter index `ι`: the values
 `Kstar .o i` for `i = 0, …, 8` are `4638, 1622, 1253, 971, 754, 587, 458, 359, 292` and
-`Kstar .o i = 2^30` for `i ≥ 9`; the values `Kstar .b i` for `i = 0, 1, 2` are `718, 268, 1024`
-and `Kstar .b i = 2^30` for `i ≥ 3`. -/
+`Kstar .o i = 2^30` for `i ≥ 9`; the values `Kstar .b i` for `i = 0, 1, 2, 3` are
+`1200, 460, 260, 1024` and `Kstar .b i = 2^30` for `i ≥ 4`. -/
 @[collatz_pos_dens "def_s02_K"]
 def Kstar : FIndex → ℕ → ℕ
   | .o, i => [4638, 1622, 1253, 971, 754, 587, 458, 359, 292].getD i (2 ^ 30)
-  | .b, i => [718, 268, 1024].getD i (2 ^ 30)
+  | .b, i => [1200, 460, 260, 1024].getD i (2 ^ 30)
 
 /-- The size factor `Kstar .o i` as the `i`-th entry of the list of the first nine values, with
 default `2^30`. -/
 theorem Kstar_o_eq_getD (i : ℕ) :
     Kstar .o i = [4638, 1622, 1253, 971, 754, 587, 458, 359, 292].getD i (2 ^ 30) := rfl
 
-/-- The size factor `Kstar .b i` as the `i`-th entry of the list of the first three values, with
+/-- The size factor `Kstar .b i` as the `i`-th entry of the list of the first four values, with
 default `2^30`. -/
 theorem Kstar_b_eq_getD (i : ℕ) :
-    Kstar .b i = [718, 268, 1024].getD i (2 ^ 30) := rfl
+    Kstar .b i = [1200, 460, 260, 1024].getD i (2 ^ 30) := rfl
 
 /-- The size factor `Kstar .o 0` equals `4638`. -/
 @[simp] theorem Kstar_o_zero : Kstar .o 0 = 4638 := rfl
@@ -83,19 +82,21 @@ theorem Kstar_b_eq_getD (i : ℕ) :
 /-- The size factor `Kstar .o 8` equals `292`. -/
 @[simp] theorem Kstar_o_eight : Kstar .o 8 = 292 := rfl
 
-/-- The size factor `Kstar .b 0` equals `718`. -/
-@[simp] theorem Kstar_b_zero : Kstar .b 0 = 718 := rfl
-/-- The size factor `Kstar .b 1` equals `268`. -/
-@[simp] theorem Kstar_b_one : Kstar .b 1 = 268 := rfl
-/-- The size factor `Kstar .b 2` equals `1024`. -/
-@[simp] theorem Kstar_b_two : Kstar .b 2 = 1024 := rfl
+/-- The size factor `Kstar .b 0` equals `1200`. -/
+@[simp] theorem Kstar_b_zero : Kstar .b 0 = 1200 := rfl
+/-- The size factor `Kstar .b 1` equals `460`. -/
+@[simp] theorem Kstar_b_one : Kstar .b 1 = 460 := rfl
+/-- The size factor `Kstar .b 2` equals `260`. -/
+@[simp] theorem Kstar_b_two : Kstar .b 2 = 260 := rfl
+/-- The size factor `Kstar .b 3` equals `1024`. -/
+@[simp] theorem Kstar_b_three : Kstar .b 3 = 1024 := rfl
 
 /-- The size factor `Kstar .o i` equals `2^30` for `i ≥ 9`. -/
 theorem Kstar_o_of_nine_le {i : ℕ} (h : 9 ≤ i) : Kstar .o i = 2 ^ 30 := by
   rw [Kstar_o_eq_getD, List.getD_eq_default _ _ (by simpa using h)]
 
-/-- The size factor `Kstar .b i` equals `2^30` for `i ≥ 3`. -/
-theorem Kstar_b_of_three_le {i : ℕ} (h : 3 ≤ i) : Kstar .b i = 2 ^ 30 := by
+/-- The size factor `Kstar .b i` equals `2^30` for `i ≥ 4`. -/
+theorem Kstar_b_of_four_le {i : ℕ} (h : 4 ≤ i) : Kstar .b i = 2 ^ 30 := by
   rw [Kstar_b_eq_getD, List.getD_eq_default _ _ (by simpa using h)]
 
 /-- Every size factor at the original index is at least `292 = Kstar .o 8`. -/
@@ -104,14 +105,14 @@ theorem le_Kstar_o (i : ℕ) : 292 ≤ Kstar .o i := by
   · interval_cases i <;> simp
   · rw [Kstar_o_of_nine_le h]; norm_num
 
-/-- Every size factor at the bootstrap index is at least `268 = Kstar .b 1`. -/
-theorem le_Kstar_b (i : ℕ) : 268 ≤ Kstar .b i := by
-  rcases lt_or_ge i 3 with h | h
+/-- Every size factor at the bootstrap index is at least `260 = Kstar .b 2`. -/
+theorem le_Kstar_b (i : ℕ) : 260 ≤ Kstar .b i := by
+  rcases lt_or_ge i 4 with h | h
   · interval_cases i <;> simp
-  · rw [Kstar_b_of_three_le h]; norm_num
+  · rw [Kstar_b_of_four_le h]; norm_num
 
-/-- Every size factor is at least `268`. -/
-theorem le_Kstar (ι : FIndex) (i : ℕ) : 268 ≤ Kstar ι i := by
+/-- Every size factor is at least `260`. -/
+theorem le_Kstar (ι : FIndex) (i : ℕ) : 260 ≤ Kstar ι i := by
   cases ι
   · exact le_trans (by norm_num) (le_Kstar_o i)
   · exact le_Kstar_b i

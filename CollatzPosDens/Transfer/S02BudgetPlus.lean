@@ -109,20 +109,20 @@ private lemma budPlus_o_mem :
 
 open Finset in
 /-- The two-sided enclosure
-`2435391461730 / 10^15 < 1 - Bud⁺(b) < 2435391461731 / 10^15`. -/
+`7933005769810 / 10^15 < 1 - Bud⁺(b) < 7933005769811 / 10^15`. -/
 private lemma budPlus_b_mem :
-    2435391461730 / 10 ^ 15 < 1 - budPlus .b ∧ 1 - budPlus .b < 2435391461731 / 10 ^ 15 := by
+    7933005769810 / 10 ^ 15 < 1 - budPlus .b ∧ 1 - budPlus .b < 7933005769811 / 10 ^ 15 := by
   have h := schedule_values_b
   simp only [rStar_b, List.ofFn_succ, List.ofFn_zero, List.cons.injEq] at h
-  obtain ⟨h0, h1, h2, -, -⟩ := h
-  simp only [Fin.val_zero, Fin.val_succ, Fin.isValue] at h0 h1 h2
+  obtain ⟨h0, h1, h2, h3, -, -⟩ := h
+  simp only [Fin.val_zero, Fin.val_succ, Fin.isValue] at h0 h1 h2 h3
   rw [budPlus_def, eventCoeff_rStar_b, Esq_def, epsInit_def, cast_omegaFar, ROmega_value_b,
     ePiece_b, PW_def, xW_b, rStar_b]
   simp only [sum_range_succ, sum_range_zero, Nat.factorial, eventCoeff_b_zero, eventCoeff_b_one,
-    eventCoeff_b_two, stageRate_eq, packWidth_eq_b, thinPackRatio_def, aStar_apply_b, sStar_cast,
-    bAn_eq, qPack_eq, Hpack_b, Gammapk_eq, Kstar_b_zero, Kstar_b_one, Kstar_b_two,
-    qMass_eq, ccont_b, piAdPlus_b, Uo_b, Uv_b, Ud_b]
-  rw [h0, h1, h2]
+    eventCoeff_b_two, eventCoeff_b_three, stageRate_eq, packWidth_eq_b, thinPackRatio_def,
+    aStar_apply_b, sStar_cast, bAn_eq, qPack_eq, Hpack_b, Gammapk_eq, Kstar_b_zero, Kstar_b_one,
+    Kstar_b_two, Kstar_b_three, qMass_eq, ccont_b, piAdPlus_b, Uo_b, Uv_b, Ud_b]
+  rw [h0, h1, h2, h3]
   norm_num
 
 /-- The rounded budget at the index `o` leaves the slack
@@ -132,9 +132,9 @@ theorem budPlus_lt_o : 19300993707926 / 10 ^ 15 < 1 - budPlus .o :=
   budPlus_o_mem.1
 
 /-- The rounded budget at the index `b` leaves the slack
-`2435391461730 / 10^15 < 1 - Bud⁺(b)`. -/
+`7933005769810 / 10^15 < 1 - Bud⁺(b)`. -/
 @[collatz_pos_dens "lem_s02_budget_plus"]
-theorem budPlus_lt_b : 2435391461730 / 10 ^ 15 < 1 - budPlus .b :=
+theorem budPlus_lt_b : 7933005769810 / 10 ^ 15 < 1 - budPlus .b :=
   budPlus_b_mem.1
 
 /-- The slack of the rounded budget at the index `o` satisfies
@@ -143,8 +143,8 @@ theorem budPlus_gt_o : 1 - budPlus .o < 19300993707927 / 10 ^ 15 :=
   budPlus_o_mem.2
 
 /-- The slack of the rounded budget at the index `b` satisfies
-`1 - Bud⁺(b) < 2435391461731 / 10^15`. -/
-theorem budPlus_gt_b : 1 - budPlus .b < 2435391461731 / 10 ^ 15 :=
+`1 - Bud⁺(b) < 7933005769811 / 10^15`. -/
+theorem budPlus_gt_b : 1 - budPlus .b < 7933005769811 / 10 ^ 15 :=
   budPlus_b_mem.2
 
 /-- The rounded budget is less than one at both Fourier indices. -/

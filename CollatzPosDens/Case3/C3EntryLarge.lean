@@ -47,7 +47,7 @@ namespace CollatzPosDens
 @[collatz_pos_dens "lem_c3_entry_large"]
 theorem trKernel_one_lt_stageRate {n : ℕ} {ξ : ResidueGroup n} {v : ℤ × ℤ}
     (hξ : IsResidueUnit ξ) (hv : v ∈ bkPoints) (hb : BkBlack n ξ (epsStar : ℝ) v)
-    (hgap : 4096 ≤ trGap n ξ (epsStar : ℝ) v) :
+    (hgap : 6144 ≤ trGap n ξ (epsStar : ℝ) v) :
     trKernel n ξ 1 v < ENNReal.ofReal (stageRate : ℝ) := by
   refine lt_of_le_of_lt (trKernel_one_le_ofReal_tsum_trPassage ξ v) ?_
   have hγz : (gammaStar : ℝ) = (zStar : ℝ) := by rw [gammaStar_cast, zStar_cast]

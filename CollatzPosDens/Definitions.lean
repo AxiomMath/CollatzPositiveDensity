@@ -51,3 +51,15 @@ noncomputable def collatzDensityDep (t : ℕ) : ℝ :=
   1 / (t ^ (25 / 11 : ℝ) * 2 ^ 2 ^ 2 ^ 163)
 
 end generalized
+
+section sharpened_e146
+
+/-- The sharpened density constant `c₁₄₆ = 1 / 2^2^2^146`. -/
+def collatzDensityE146 : ℚ :=
+  1 / 2 ^ 2 ^ 2 ^ 146
+
+/-- The sharpened endpoint density constant `c₁₄₆(t) = 1 / (t^(25/11) * 2^2^2^146)`. -/
+noncomputable def collatzDensityDepE146 (t : ℕ) : ℝ :=
+  1 / (t ^ (25 / 11 : ℝ) * 2 ^ 2 ^ 2 ^ 146)
+
+end sharpened_e146

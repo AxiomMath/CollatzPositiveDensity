@@ -53,9 +53,8 @@ theorem Dsc_o : Dsc .o = 1260064847115131240228229351654462380561780602 := by
   rw [Dsc_o_def, omegaFar_def, ROmega_value_o, pStar_o]
   norm_num
 
-/-- The exact value of the scale threshold `D_sc(b) = 2 + P_*(b) + ⌈R_Ω(b)^2 / 2⌉
-= 2 + 63701995 + 267725403418050`, an integer of binary length `48`. -/
-theorem Dsc_b : Dsc .b = 267725467120047 := by
+/-- The exact value of the scale threshold `D_sc(b) = 2 + P_*(b) + ⌈2 R_Ω(b)^2 / 3⌉`. -/
+theorem Dsc_b : Dsc .b = 4237724115952869761 := by
   rw [Dsc_b_def, omegaFar_def, ROmega_value_b, pStar_b]
   norm_num
 
@@ -64,12 +63,16 @@ theorem two_pow_149_le_Dsc_o : 2 ^ 149 ≤ Dsc .o := by
   rw [Dsc_o]
   norm_num
 
+/-- `2^61 ≤ D_sc(b)`. -/
+theorem two_pow_61_le_Dsc_b : 2 ^ 61 ≤ Dsc .b := by
+  rw [Dsc_b]
+  norm_num
+
 /-- `2^47 ≤ D_sc(ι)` for every index `ι`. -/
 theorem two_pow_47_le_Dsc (ι : FIndex) : 2 ^ 47 ≤ Dsc ι := by
   cases ι
   · exact (Nat.pow_le_pow_right (by norm_num) (by norm_num)).trans two_pow_149_le_Dsc_o
-  · rw [Dsc_b]
-    norm_num
+  · exact (Nat.pow_le_pow_right (by norm_num) (by norm_num)).trans two_pow_61_le_Dsc_b
 
 /-- `D_bad(ι) < 2^116` for every index `ι`. -/
 theorem Dbad_lt_two_pow (ι : FIndex) : Dbad ι < 2 ^ 116 := by
@@ -79,13 +82,13 @@ theorem Dbad_lt_two_pow (ι : FIndex) : Dbad ι < 2 ^ 116 := by
         Nat.mul_lt_mul_of_pos_left (Nat.add_lt_add_right hp 64) (by norm_num)
     _ ≤ 2 ^ 116 := by norm_num
 
-/-- The exact value `D_bad(b) = 2^21 (P_*(b) + 64) = 2^21 · 63702059 = 133592900435968`. -/
-theorem Dbad_b : Dbad .b = 133592900435968 := by
+/-- The exact value `D_bad(b) = 2^21 (P_*(b) + 64) = 11909141115174912`. -/
+theorem Dbad_b : Dbad .b = 11909141115174912 := by
   rw [Dbad_def, pStar_b]
   norm_num
 
-/-- `D_bad(b) < 2^47`, from `P_*(b) + 64 = 63702059 < 2^26`. -/
-theorem Dbad_b_lt_two_pow : Dbad .b < 2 ^ 47 := by
+/-- `D_bad(b) < 2^61`. -/
+theorem Dbad_b_lt_two_pow : Dbad .b < 2 ^ 61 := by
   rw [Dbad_b]
   norm_num
 
@@ -94,7 +97,7 @@ theorem Dbad_lt_Dsc (ι : FIndex) : Dbad ι < Dsc ι := by
   cases ι
   · exact (Dbad_lt_two_pow .o).trans_le
       ((Nat.pow_le_pow_right (by norm_num) (by norm_num)).trans two_pow_149_le_Dsc_o)
-  · exact Dbad_b_lt_two_pow.trans_le (two_pow_47_le_Dsc .b)
+  · exact Dbad_b_lt_two_pow.trans_le two_pow_61_le_Dsc_b
 
 /-- **The descent threshold is the scale threshold.** `D_*(ι) = D_sc(ι)` for every index
 `ι`. -/

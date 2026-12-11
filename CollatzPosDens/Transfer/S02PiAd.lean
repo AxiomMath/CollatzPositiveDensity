@@ -109,13 +109,14 @@ theorem piAd_o_le_piAdPlus_o : piAd .o ≤ piAdPlus .o := by
 theorem piAd_b_le_piAdPlus_b : piAd .b ≤ piAdPlus .b := by
   have h := schedule_values_b
   simp only [rStar_b, List.ofFn_succ, List.ofFn_zero, List.cons.injEq] at h
-  obtain ⟨h0, h1, h2, -, -⟩ := h
-  simp only [Fin.val_zero, Fin.val_succ, Fin.isValue] at h0 h1 h2
+  obtain ⟨h0, h1, h2, h3, -, -⟩ := h
+  simp only [Fin.val_zero, Fin.val_succ, Fin.isValue] at h0 h1 h2 h3
   rw [piAd_def, rStar_b, piAdPlus_b]
   simp only [sum_range_succ, sum_range_zero, eventCoeff_b_zero, eventCoeff_b_one,
-    eventCoeff_b_two, stageRate_eq, cStar_apply_b, aStar_apply_b, sStar_cast, bAn_eq, qPack_eq,
-    Hpack_cast_b, Gammapk_eq, Kstar_b_zero, Kstar_b_one, Kstar_b_two]
-  rw [h0, h1, h2]
+    eventCoeff_b_two, eventCoeff_b_three, stageRate_eq, cStar_apply_b, aStar_apply_b, sStar_cast,
+    bAn_eq, qPack_eq, Hpack_cast_b, Gammapk_eq, Kstar_b_zero, Kstar_b_one, Kstar_b_two,
+    Kstar_b_three]
+  rw [h0, h1, h2, h3]
   norm_num
 
 /-- The adaptive packing sum is at most its rounding: `Π_ad(ι) ≤ Π⁺_ad(ι)`. -/

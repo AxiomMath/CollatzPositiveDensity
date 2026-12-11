@@ -145,10 +145,10 @@ private theorem two_pow_eight_mul_sixteen_pow_mul_nine_pow_lt {b : ℕ} (hb : 16
     _ = (16 ^ f * (9 ^ 5) ^ f) * 9 ^ r := by ring
     _ ≤ (16 ^ 5) ^ f * 16 ^ r := Nat.mul_le_mul h95 hr
 
-/-- For `n ≥ N_*`, `⌊b_n/5⌋ ≥ 330428`, by `b_n ≥ 16544 + 166 · 9853 = 1652142`. -/
+/-- For `n ≥ N_*`, `⌊b_n/5⌋ ≥ 291053`, by `b_n ≥ 16544 + 166 · 8667 = 1455266`. -/
 private theorem le_scale_div_five_of_generationThreshold_le {n : ℕ}
     (hn : generationThreshold ≤ n) :
-    330428 ≤ scale n / 5 := by
+    291053 ≤ scale n / 5 := by
   have h := scale_linear_lower n
   rw [generationThreshold_def] at hn
   omega

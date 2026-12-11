@@ -300,19 +300,22 @@ theorem ePiece_o : ePiece .o = 25092942460067403877 / 10 ^ 24 := by
 
 /-- The schedule positions, window lengths and interval sizes at the index `b`. -/
 private lemma ePieceValue_data_b :
-    (schedule .b 0 = 169 ∧ schedule .b 1 = 15486 ∧ schedule .b 2 = 514217) ∧
-      (windowLength .b (schedule .b 0) = 15148 ∧ windowLength .b (schedule .b 1) = 498562 ∧
-        windowLength .b (schedule .b 2) = 63187608 ∧
-        windowLength .b (schedule .b 3) = 8207939556449166) ∧
-      (sStar .b 0 = 122060 ∧ sStar .b 1 = 4150516 ∧ sStar .b 2 = 526559232 ∧
-        sStar .b 3 = 68399496303738880) := by
+    (schedule .b 0 = 169 ∧ schedule .b 1 = 25318 ∧ schedule .b 2 = 1423596 ∧
+        schedule .b 3 = 45840492) ∧
+      (windowLength .b (schedule .b 0) = 24980 ∧ windowLength .b (schedule .b 1) = 1398109 ∧
+        windowLength .b (schedule .b 2) = 44416727 ∧
+        windowLength .b (schedule .b 3) = 5632880280 ∧
+        windowLength .b (schedule .b 4) = 731697621870009885) ∧
+      (sStar .b 0 = 204000 ∧ sStar .b 1 = 11646740 ∧ sStar .b 2 = 370135220 ∧
+        sStar .b 3 = 46940664832 ∧ sStar .b 4 = 6097480182250078208) := by
   have hp := schedule_values_b
   have hw := windowLength_schedule_values_b
   have hs := sStar_values_b
   simp only [rStar_b, List.ofFn_succ, List.ofFn_zero, Fin.val_zero, Fin.val_succ,
     List.cons.injEq] at hp hw hs
-  exact ⟨⟨hp.1, hp.2.1, hp.2.2.1⟩, ⟨hw.1, hw.2.1, hw.2.2.1, hw.2.2.2.1⟩,
-    ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1⟩⟩
+  exact ⟨⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.1⟩,
+    ⟨hw.1, hw.2.1, hw.2.2.1, hw.2.2.2.1, hw.2.2.2.2.1⟩,
+    ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, hs.2.2.2.2.1⟩⟩
 
 /-- The clearing exponent at the index `b` with known window length and interval size:
 `t^cl_i(b) = (225 h - 26 S) / 4608`. -/
@@ -325,34 +328,37 @@ private lemma ePieceValue_clearingExponent_b {i w s : ℕ}
 /-- The exact ceiling of the clearing block 0 at the index `b`. -/
 private lemma ePieceValue_term_b_0 :
     ⌈10 ^ 24 * (clearCount .b 0 : ℚ) / expPartialSum 80 (clearingExponent .b 0)⌉ =
-      (12785 : ℕ) + 1 := by
-  obtain ⟨⟨hp0, -, -⟩, ⟨hw0, -, -, -⟩, ⟨hs0, -, -, -⟩⟩ := ePieceValue_data_b
+      (0 : ℕ) + 1 := by
+  obtain ⟨⟨hp0, -, -, -⟩, ⟨hw0, -, -, -, -⟩, ⟨hs0, -, -, -, -⟩⟩ := ePieceValue_data_b
   rw [clearCount_zero_of_le (by rw [hw0, hp0, pStar_b]; norm_num), hp0]
-  refine ePieceValue_ceil_exact (a := 234740) (d := 4608) (by norm_num) ?_ ?_
+  refine ePieceValue_ceil_exact (a := 316500) (d := 4608) (by norm_num) ?_ ?_
   · rw [ePieceValue_clearingExponent_b hw0 hs0]
     norm_num
   · decide +kernel
 
 /-- The last clearing block at the index `b` is empty. -/
-private lemma ePieceValue_term_b_3 :
-    ⌈10 ^ 24 * (clearCount .b 3 : ℚ) / expPartialSum 80 (clearingExponent .b 3)⌉ = 0 := by
-  obtain ⟨⟨-, -, hp2⟩, ⟨-, -, -, hw3⟩, -⟩ := ePieceValue_data_b
-  rw [clearCount_eq_zero_of_le (by rw [hw3, pStar_b, clearStart_succ, hp2]; norm_num)]
+private lemma ePieceValue_term_b_4 :
+    ⌈10 ^ 24 * (clearCount .b 4 : ℚ) / expPartialSum 80 (clearingExponent .b 4)⌉ = 0 := by
+  obtain ⟨⟨-, -, -, hp3⟩, ⟨-, -, -, -, hw4⟩, -⟩ := ePieceValue_data_b
+  rw [clearCount_eq_zero_of_le (by rw [hw4, pStar_b, clearStart_succ, hp3]; norm_num)]
   simp
 
-/-- The clearing allowance at the bootstrap index is `E_piece(b) = 12788 / 10^24`. -/
+/-- The clearing allowance at the bootstrap index is `E_piece(b) = 4 / 10^24`. -/
 @[collatz_pos_dens "lem_s02_Epiece_value"]
-theorem ePiece_b : ePiece .b = 12788 / 10 ^ 24 := by
-  obtain ⟨⟨hp0, hp1, hp2⟩, ⟨-, hw1, hw2, -⟩, ⟨-, hs1, hs2, -⟩⟩ := ePieceValue_data_b
+theorem ePiece_b : ePiece .b = 4 / 10 ^ 24 := by
+  obtain ⟨⟨hp0, hp1, hp2, hp3⟩, ⟨-, hw1, hw2, hw3, -⟩, ⟨-, hs1, hs2, hs3, -⟩⟩ := ePieceValue_data_b
   have t1 := ePieceValue_term_mid (ι := .b) (i := 0) (L := 925) (j := 20) hp0 hp1
     hw1 (by rw [pStar_b]; norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.factorial])
     (by rw [ePieceValue_clearingExponent_b hw1 hs1]; norm_num)
   have t2 := ePieceValue_term_mid (ι := .b) (i := 1) (L := 925) (j := 20) hp1 hp2
     hw2 (by rw [pStar_b]; norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.factorial])
     (by rw [ePieceValue_clearingExponent_b hw2 hs2]; norm_num)
+  have t3 := ePieceValue_term_mid (ι := .b) (i := 2) (L := 925) (j := 20) hp2 hp3
+    hw3 (by rw [pStar_b]; norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.factorial])
+    (by rw [ePieceValue_clearingExponent_b hw3 hs3]; norm_num)
   rw [ePiece_def, rStar_b]
   simp only [sum_range_succ, sum_range_zero]
-  rw [ePieceValue_term_b_0, t1, t2, ePieceValue_term_b_3]
+  rw [ePieceValue_term_b_0, t1, t2, t3, ePieceValue_term_b_4]
   norm_num
 
 end CollatzPosDens

@@ -38,10 +38,10 @@ theorem pStar_o : pStar .o = 17140454471732661035095372256 := by
     simpa using congrArg (fun l : List ℕ => l.getD 10 0) schedule_values_o
   rw [pStar_def, rStar_o, h]
 
-/-- The exact value of the final time `P_*(b) = p_3(b) + 1`. -/
-theorem pStar_b : pStar .b = 63701995 := by
-  have h : schedule .b 3 = 63701994 := by
-    simpa using congrArg (fun l : List ℕ => l.getD 3 0) schedule_values_b
+/-- The exact value of the final time `P_*(b) = p_4(b) + 1`. -/
+theorem pStar_b : pStar .b = 5678720942 := by
+  have h : schedule .b 4 = 5678720941 := by
+    simpa using congrArg (fun l : List ℕ => l.getD 4 0) schedule_values_b
   rw [pStar_def, rStar_b, h]
 
 /-- **Upper size of the final time.** `P_*(ι) < 2^{94}` for every index `ι`. -/

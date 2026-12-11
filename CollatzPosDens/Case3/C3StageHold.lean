@@ -76,4 +76,8 @@ theorem trStageHold_pos (ι : FIndex) (G : ℕ) : 0 < trStageHold ι G :=
 theorem trStageHold_b_4096 : trStageHold .b 4096 = 1193 := by
   rw [trStageHold_eq_div, tStar_b]
 
+/-- `h^st_6144(b) = 1536 + 168 + 1 = 1705`. -/
+theorem trStageHold_b_6144 : trStageHold .b 6144 = 1705 := by
+  rw [trStageHold_eq_div, tStar_b]
+
 end CollatzPosDens

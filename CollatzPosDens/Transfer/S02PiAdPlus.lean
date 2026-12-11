@@ -46,7 +46,7 @@ explicit upper rounding of the adaptive packing sum: `Π⁺_ad(o) = 117855141445
 @[collatz_pos_dens "def_s02_Pi_ad_plus"]
 def piAdPlus : FIndex → ℚ
   | .o => 117855141445251 / 10 ^ 16
-  | .b => 172936863842033 / 10 ^ 16
+  | .b => 135443273865783 / 10 ^ 16
 
 /-- The value of the rounded adaptive packing sum at the original index. -/
 @[simp]
@@ -54,7 +54,7 @@ theorem piAdPlus_o : piAdPlus .o = 117855141445251 / 10 ^ 16 := rfl
 
 /-- The value of the rounded adaptive packing sum at the bootstrap index. -/
 @[simp]
-theorem piAdPlus_b : piAdPlus .b = 172936863842033 / 10 ^ 16 := rfl
+theorem piAdPlus_b : piAdPlus .b = 135443273865783 / 10 ^ 16 := rfl
 
 /-- The value of the rounded adaptive packing sum at the original index, cast into a division
 ring of characteristic zero. -/
@@ -65,7 +65,7 @@ theorem piAdPlus_cast_o {K : Type*} [DivisionRing K] [CharZero K] :
 /-- The value of the rounded adaptive packing sum at the bootstrap index, cast into a division
 ring of characteristic zero. -/
 theorem piAdPlus_cast_b {K : Type*} [DivisionRing K] [CharZero K] :
-    (piAdPlus .b : K) = 172936863842033 / 10 ^ 16 := by
+    (piAdPlus .b : K) = 135443273865783 / 10 ^ 16 := by
   rw [piAdPlus_b]; norm_num
 
 /-- The rounded adaptive packing sum is positive. -/

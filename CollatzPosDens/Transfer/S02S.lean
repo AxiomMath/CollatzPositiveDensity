@@ -62,8 +62,8 @@ theorem sStar_cast {R : Type*} [Semiring R] (ι : FIndex) (i : ℕ) :
 theorem sStar_pos (ι : FIndex) (i : ℕ) : 0 < sStar ι i :=
   Nat.mul_pos (Kstar_pos ι i) (Nat.succ_pos _)
 
-/-- The interval size is at least `268 (p_i(ι) + 1)`, since `K_{*,i}(ι) ≥ 268`. -/
-theorem le_sStar (ι : FIndex) (i : ℕ) : 268 * (schedule ι i + 1) ≤ sStar ι i :=
+/-- The interval size is at least `260 (p_i(ι) + 1)`, since `K_{*,i}(ι) ≥ 260`. -/
+theorem le_sStar (ι : FIndex) (i : ℕ) : 260 * (schedule ι i + 1) ≤ sStar ι i :=
   Nat.mul_le_mul_right _ (le_Kstar ι i)
 
 /-- The schedule position `p_i(ι)` is strictly smaller than the interval size `S_i(ι)`. -/

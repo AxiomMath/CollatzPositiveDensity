@@ -23,17 +23,17 @@ public import Mathlib.Tactic.Linarith
 /-!
 # Growth of the width sums
 
-For every integer `n ≥ generationThreshold = 9853`,
-$$2 \sum_{j < n} \mathrm{wd}(b_j) + 1 < 37170 \sqrt n\, \mathsf g^{n/2},$$
+For every integer `n ≥ generationThreshold = 8667`,
+$$2 \sum_{j < n} \mathrm{wd}(b_j) + 1 < 37474 \sqrt n\, \mathsf g^{n/2},$$
 where `b_j` are the scales, `wd` is the width and `𝗀 = 101/100` is the growth ratio.
 
 The proof combines `wd(b) ≤ ⌈√(32 b lg b)⌉` with the upper growth `b_j < 16644 𝗀^j` of the
 scales. Since `16644 < 2^15` and `𝗀^{69} < 2`, one gets `lg(b_j) ≤ 16 + j/69`, so for `j < n`
-and `n ≥ 9853`, `lg(b_j) ≤ n/62` (as `16 · 62 · 69 = 68448 ≤ 7 · 9853`), and
-`32 · 16644 · 10^4 ≤ 62 · 9269^2` gives `wd(b_j) < (9269/100) √n 𝗀^{j/2} + 1`. Summing the
+and `n ≥ 8667`, `lg(b_j) ≤ n/61` (as `16 · 61 · 69 = 67344 ≤ 8 · 8667`), and
+`32 · 16644 · 10^4 ≤ 61 · 9345^2` gives `wd(b_j) < (9345/100) √n 𝗀^{j/2} + 1`. Summing the
 geometric series with `𝗀^{1/2} - 1 > 2/401` (as `(403/401)^2 < 𝗀`) gives
-`2 ∑_{j<n} wd(b_j) + 1 < (3716869/100) √n 𝗀^{n/2} + 2n + 1`. Finally `𝗀^n ≥ 49 n`, so
-`2n + 1 ≤ 3n ≤ (3/7) √n 𝗀^{n/2}`, and `3716869/100 + 3/7 = 26018383/700 ≤ 37170`.
+`2 ∑_{j<n} wd(b_j) + 1 < (3747345/100) √n 𝗀^{n/2} + 2n + 1`. Finally `𝗀^n ≥ 49 n`, so
+`2n + 1 ≤ 3n ≤ (3/7) √n 𝗀^{n/2}`, and `3747345/100 + 3/7 < 37474`.
 
 ## Main results
 
@@ -44,7 +44,7 @@ geometric series with `𝗀^{1/2} - 1 > 2/401` (as `(403/401)^2 < 𝗀`) gives
 
 The inequality is stated in `ℝ`, with the natural-number widths cast to `ℝ` and `𝗀^{n/2}` a
 real power. In the proof it is handled as the `n`-th power of `√𝗀`. The bound `𝗀^n ≥ 49 n` is
-obtained from `𝗀^{5k} ≥ (1 + k/100)^5 ≥ (k/100)^5` with `k = ⌊n/5⌋ ≥ 1970` (Bernoulli's
+obtained from `𝗀^{5k} ≥ (1 + k/100)^5 ≥ (k/100)^5` with `k = ⌊n/5⌋ ≥ 1733` (Bernoulli's
 inequality) rather than from the quartic binomial term `𝗀^n ≥ \binom n4 100^{-4}`.
 
 ## References
@@ -81,20 +81,20 @@ theorem lg_scale_le (j : ℕ) :
   have : (lg (scale j) : ℝ) ≤ k + 16 := by exact_mod_cast hle
   linarith
 
-/-- `49 n ≤ 𝗀^n` for `n ≥ 9853`, from `𝗀^{5k} ≥ (k/100)^5` with `k = ⌊n/5⌋ ≥ 1970`. -/
-private theorem forty_nine_mul_le_growthRatio_pow {n : ℕ} (hn : 9853 ≤ n) :
+/-- `49 n ≤ 𝗀^n` for `n ≥ 8667`, from `𝗀^{5k} ≥ (k/100)^5` with `k = ⌊n/5⌋ ≥ 1733`. -/
+private theorem forty_nine_mul_le_growthRatio_pow {n : ℕ} (hn : 8667 ≤ n) :
     49 * (n : ℝ) ≤ (growthRatio : ℝ) ^ n := by
   set k := n / 5 with hk
   have hnk : n ≤ 5 * k + 4 := by omega
-  have hk0 : 1970 ≤ k := by omega
+  have hk0 : 1733 ≤ k := by omega
   have hg1 : (1 : ℝ) ≤ (growthRatio : ℝ) := one_lt_growthRatio_cast.le
   have hb : 1 + (k : ℝ) * (1 / 100) ≤ (growthRatio : ℝ) ^ k := by
     rw [growthRatio_cast, show (101 / 100 : ℝ) = 1 + 1 / 100 by norm_num]
     exact one_add_mul_le_pow (by norm_num) k
-  have hkR : (1970 : ℝ) ≤ k := by exact_mod_cast hk0
+  have hkR : (1733 : ℝ) ≤ k := by exact_mod_cast hk0
   have hnR : (n : ℝ) ≤ 5 * k + 4 := by exact_mod_cast hnk
-  have hk4 : (1970 : ℝ) ^ 4 ≤ (k : ℝ) ^ 4 := by gcongr
-  have hk5 : (k : ℝ) * 1970 ^ 4 ≤ (k : ℝ) ^ 5 := by
+  have hk4 : (1733 : ℝ) ^ 4 ≤ (k : ℝ) ^ 4 := by gcongr
+  have hk5 : (k : ℝ) * 1733 ^ 4 ≤ (k : ℝ) ^ 5 := by
     rw [show (k : ℝ) ^ 5 = k * k ^ 4 by ring]
     exact mul_le_mul_of_nonneg_left hk4 (by positivity)
   have hk5' : 49 * (n : ℝ) ≤ ((k : ℝ) / 100) ^ 5 := by
@@ -105,12 +105,12 @@ private theorem forty_nine_mul_le_growthRatio_pow {n : ℕ} (hn : 9853 ≤ n) :
     _ = (growthRatio : ℝ) ^ (5 * k) := by rw [← pow_mul, mul_comm]
     _ ≤ (growthRatio : ℝ) ^ n := pow_le_pow_right₀ hg1 (by omega)
 
-/-- For every `n ≥ generationThreshold = 9853`, `2 ∑_{j<n} wd(b_j) + 1 < 37170 √n 𝗀^{n/2}`,
+/-- For every `n ≥ generationThreshold = 8667`, `2 ∑_{j<n} wd(b_j) + 1 < 37474 √n 𝗀^{n/2}`,
 where `b_j = scale j`. -/
 @[collatz_pos_dens "lem_s05_width_sum_bound"]
 theorem two_mul_sum_wd_scale_add_one_lt {n : ℕ} (hn : generationThreshold ≤ n) :
     2 * ∑ j ∈ Finset.range n, (wd (scale j) : ℝ) + 1 <
-      37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
+      37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
   rw [generationThreshold_def] at hn
   set G := √(growthRatio : ℝ) with hGdef
   have hgpos := growthRatio_cast_pos
@@ -128,11 +128,11 @@ theorem two_mul_sum_wd_scale_add_one_lt {n : ℕ} (hn : generationThreshold ≤ 
     linarith
   have hG1 : 1 < G := by linarith
   have hG0 : 0 ≤ G := Real.sqrt_nonneg _
-  have hnR : (9853 : ℝ) ≤ n := by exact_mod_cast hn
+  have hnR : (8667 : ℝ) ≤ n := by exact_mod_cast hn
   have hsq0 : 0 ≤ √(n : ℝ) := Real.sqrt_nonneg _
   have hsqsq : √(n : ℝ) ^ 2 = n := Real.sq_sqrt (by positivity)
   have hterm : ∀ j ∈ Finset.range n,
-      (wd (scale j) : ℝ) < 9269 / 100 * √(n : ℝ) * G ^ j + 1 := by
+      (wd (scale j) : ℝ) < 9345 / 100 * √(n : ℝ) * G ^ j + 1 := by
     intro j hj
     have hjn : j < n := Finset.mem_range.1 hj
     have hjR : (j : ℝ) ≤ n := by exact_mod_cast hjn.le
@@ -140,38 +140,38 @@ theorem two_mul_sum_wd_scale_add_one_lt {n : ℕ} (hn : generationThreshold ≤ 
     have hb0 : (0 : ℝ) ≤ scale j := Nat.cast_nonneg _
     have hlg := lg_scale_le j
     have hlg0 : (0 : ℝ) ≤ lg (scale j) := Nat.cast_nonneg _
-    have hlgn : (lg (scale j) : ℝ) ≤ n / 62 := by linarith
+    have hlgn : (lg (scale j) : ℝ) ≤ n / 61 := by linarith
     have hgj : (growthRatio : ℝ) ^ j = (G ^ j) ^ 2 := by
       rw [← pow_mul, mul_comm, hGpow2]
     have hgj0 : (0 : ℝ) ≤ (growthRatio : ℝ) ^ j := by positivity
     have hroot : √(32 * (scale j : ℝ) * (lg (scale j) : ℝ)) ≤
-        9269 / 100 * √(n : ℝ) * G ^ j := by
+        9345 / 100 * √(n : ℝ) * G ^ j := by
       rw [Real.sqrt_le_iff]
       refine ⟨by positivity, ?_⟩
-      have e : (9269 / 100 * √(n : ℝ) * G ^ j) ^ 2 =
-          (9269 / 100) ^ 2 * n * (growthRatio : ℝ) ^ j := by
+      have e : (9345 / 100 * √(n : ℝ) * G ^ j) ^ 2 =
+          (9345 / 100) ^ 2 * n * (growthRatio : ℝ) ^ j := by
         rw [hgj, mul_pow, mul_pow, hsqsq]
       rw [e]
       have hng : (0 : ℝ) ≤ n * (growthRatio : ℝ) ^ j := by positivity
       calc 32 * (scale j : ℝ) * (lg (scale j) : ℝ)
-          ≤ 32 * (16644 * (growthRatio : ℝ) ^ j) * (n / 62) := by gcongr
-        _ ≤ (9269 / 100) ^ 2 * n * (growthRatio : ℝ) ^ j := by nlinarith
+          ≤ 32 * (16644 * (growthRatio : ℝ) ^ j) * (n / 61) := by gcongr
+        _ ≤ (9345 / 100) ^ 2 * n * (growthRatio : ℝ) ^ j := by nlinarith
     calc (wd (scale j) : ℝ) ≤ (⌈√(32 * (scale j : ℝ) * (lg (scale j) : ℝ))⌉₊ : ℝ) := by
           exact_mod_cast wd_le_sqrt_ceil (scale j)
       _ < √(32 * (scale j : ℝ) * (lg (scale j) : ℝ)) + 1 :=
           Nat.ceil_lt_add_one (Real.sqrt_nonneg _)
-      _ ≤ 9269 / 100 * √(n : ℝ) * G ^ j + 1 := by linarith
+      _ ≤ 9345 / 100 * √(n : ℝ) * G ^ j + 1 := by linarith
   have hne : (Finset.range n).Nonempty := Finset.nonempty_range_iff.2 (by omega)
   have hsum1 : ∑ j ∈ Finset.range n, (wd (scale j) : ℝ) <
-      ∑ j ∈ Finset.range n, (9269 / 100 * √(n : ℝ) * G ^ j + 1) :=
+      ∑ j ∈ Finset.range n, (9345 / 100 * √(n : ℝ) * G ^ j + 1) :=
     Finset.sum_lt_sum_of_nonempty hne hterm
   have hgeom : ∑ j ∈ Finset.range n, G ^ j < 401 / 2 * G ^ n := by
     have h := geom_sum_mul G n
     have hS0 : 0 ≤ ∑ j ∈ Finset.range n, G ^ j := Finset.sum_nonneg (fun _ _ => by positivity)
     have hGn : 0 < G ^ n := by positivity
     nlinarith
-  have hsum2 : ∑ j ∈ Finset.range n, (9269 / 100 * √(n : ℝ) * G ^ j + 1) =
-      9269 / 100 * √(n : ℝ) * ∑ j ∈ Finset.range n, G ^ j + n := by
+  have hsum2 : ∑ j ∈ Finset.range n, (9345 / 100 * √(n : ℝ) * G ^ j + 1) =
+      9345 / 100 * √(n : ℝ) * ∑ j ∈ Finset.range n, G ^ j + n := by
     rw [Finset.sum_add_distrib, ← Finset.mul_sum]; simp
   have hGn : 7 * √(n : ℝ) ≤ G ^ n := by
     have h49 := forty_nine_mul_le_growthRatio_pow hn
@@ -182,8 +182,8 @@ theorem two_mul_sum_wd_scale_add_one_lt {n : ℕ} (hn : generationThreshold ≤ 
     calc 7 * (n : ℝ) = √(n : ℝ) * (7 * √(n : ℝ)) := by
           linear_combination (-7) * hsqsq
       _ ≤ √(n : ℝ) * G ^ n := mul_le_mul_of_nonneg_left hGn hsq0
-  have hmain : 9269 / 100 * √(n : ℝ) * ∑ j ∈ Finset.range n, G ^ j ≤
-      9269 / 100 * √(n : ℝ) * (401 / 2 * G ^ n) := by gcongr
+  have hmain : 9345 / 100 * √(n : ℝ) * ∑ j ∈ Finset.range n, G ^ j ≤
+      9345 / 100 * √(n : ℝ) * (401 / 2 * G ^ n) := by gcongr
   nlinarith
 
 end CollatzPosDens

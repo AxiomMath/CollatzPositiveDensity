@@ -96,10 +96,10 @@ theorem thousand_mul_sq_lt_thirtySeven_mul_scale {j : ℕ} (hj : covGen ≤ j) :
 /-- `K_j + σ_j + 10 < j^2` for `j ≥ J_c`, where `σ_j = ∑_{i<j} (K_i + 3)`. -/
 private theorem overlap_cap_add_sum_lt_sq {j : ℕ} (hj : covGen ≤ j) :
     cap j + (∑ i ∈ Finset.range j, (cap i + 3)) + 10 < j ^ 2 := by
-  have hr := one_add_sum_cap_add_three_lt_sq_div_82
+  have hr := one_add_sum_cap_add_three_lt_sq_div_79
     (selEnd_le_generationThreshold_range.2.trans hj)
-  have hnat : 82 * (1 + ∑ i ∈ Finset.range j, (cap i + 3)) < j ^ 2 := by
-    have h' : (82 : ℝ) * (1 + ∑ i ∈ Finset.range j, ((cap i : ℝ) + 3)) < (j : ℝ) ^ 2 := by
+  have hnat : 79 * (1 + ∑ i ∈ Finset.range j, (cap i + 3)) < j ^ 2 := by
+    have h' : (79 : ℝ) * (1 + ∑ i ∈ Finset.range j, ((cap i : ℝ) + 3)) < (j : ℝ) ^ 2 := by
       linarith
     exact_mod_cast h'
   rw [covGen_def] at hj

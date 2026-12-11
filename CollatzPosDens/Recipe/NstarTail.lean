@@ -20,11 +20,12 @@ margin. Then for every `n`,
 $$\sum_{j=N_*}^{n-1} \mathsf E_j < \theta_{\mathrm{tl}}.$$
 
 By the geometric majorant
-`E_j ≤ (7584/10^6) ρ^{j-N_*} + 2^{-90} σ^{j-N_*}`, with `ρ = 990945/10^6` and `σ = 199/200`,
+`E_j ≤ (12242/10^6) ρ_mx^{j-N_*} + (1/10^6) ρ_c^{j-N_*} + 2^{-78} σ^{j-N_*}`, with
+`ρ_mx = 985683/10^6`, `ρ_c = 990386/10^6`, and `σ = 199/200`,
 and the finite geometric sums `∑_{i<M} r^i ≤ 1/(1-r)` for `0 ≤ r < 1`, the partial sums are at
-most `(7584/10^6) · 200000/1811 + 200 · 2^{-90} = 7584/9055 + 200 · 2^{-90} = 0.837548…`.
-This is less than `6/7`, by the exact integer comparison `200 · 63385 < 1242 · 2^{90}` (note
-`6/7 - 7584/9055 = 1242/63385`), and `6/7 ≤ θ_tl`.
+most `12242/14317 + 1/9614 + 200 · 2^{-78} = 117708905/137643638 + 200 · 2^{-78}`.
+This is less than `6/7`, by the exact integer comparison `200 · 963505466 < 1899493 · 2^{78}` (note
+`6/7 - 117708905/137643638 = 1899493/963505466`), and `6/7 ≤ θ_tl`.
 
 ## Main results
 
@@ -57,27 +58,34 @@ private lemma sum_Ico_generationThreshold_propagationMajorant_lt_six_sevenths (n
     ∑ j ∈ Finset.Ico generationThreshold n, propagationMajorant j < 6 / 7 := by
   have hsum := Finset.sum_le_sum (s := Finset.Ico generationThreshold n)
     fun j hj => propagationMajorant_le_geometric (Finset.mem_Ico.1 hj).1
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hsum
-  have hρ := sum_Ico_pow_sub_le (r := 990945 / 10 ^ 6) (by norm_num) (by norm_num)
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+    ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum] at hsum
+  have hρmx := sum_Ico_pow_sub_le (r := 985683 / 10 ^ 6) (by norm_num) (by norm_num)
+    generationThreshold n
+  have hρc := sum_Ico_pow_sub_le (r := 990386 / 10 ^ 6) (by norm_num) (by norm_num)
     generationThreshold n
   have hσ := sum_Ico_pow_sub_le (r := 199 / 200) (by norm_num) (by norm_num)
     generationThreshold n
-  have h90 : (0 : ℝ) < 2 ^ (-90 : ℤ) := by positivity
-  have hcert : (200 * 63385 : ℕ) < 1242 * 2 ^ 90 := by decide +kernel
-  have hR : (200 : ℝ) * 63385 < 1242 * 2 ^ 90 := by exact_mod_cast hcert
-  have h2 : (200 : ℝ) * 2 ^ (-90 : ℤ) < 1242 / 63385 := by
-    rw [zpow_neg, zpow_ofNat, lt_div_iff₀ (by norm_num), mul_assoc, mul_comm _ (63385 : ℝ),
+  have h78 : (0 : ℝ) < 2 ^ (-78 : ℤ) := by positivity
+  have hcert : (200 * 963505466 : ℕ) < 1899493 * 2 ^ 78 := by decide +kernel
+  have hR : (200 : ℝ) * 963505466 < 1899493 * 2 ^ 78 := by exact_mod_cast hcert
+  have h2 : (200 : ℝ) * 2 ^ (-78 : ℤ) < 1899493 / 963505466 := by
+    rw [zpow_neg, zpow_ofNat, lt_div_iff₀ (by norm_num), mul_assoc, mul_comm _ (963505466 : ℝ),
       ← mul_assoc, ← div_eq_mul_inv, div_lt_iff₀ (by positivity)]
     linarith
-  have hρ' : (7584 / 10 ^ 6 : ℝ) * ∑ j ∈ Finset.Ico generationThreshold n,
-      (990945 / 10 ^ 6 : ℝ) ^ (j - generationThreshold) ≤ 7584 / 9055 := by
-    calc _ ≤ (7584 / 10 ^ 6 : ℝ) * (1 / (1 - 990945 / 10 ^ 6)) := by gcongr
-      _ = 7584 / 9055 := by norm_num
-  have hσ' : (2 : ℝ) ^ (-90 : ℤ) * ∑ j ∈ Finset.Ico generationThreshold n,
-      (199 / 200 : ℝ) ^ (j - generationThreshold) ≤ 200 * 2 ^ (-90 : ℤ) := by
-    calc _ ≤ (2 : ℝ) ^ (-90 : ℤ) * (1 / (1 - 199 / 200)) := by gcongr
-      _ = 200 * 2 ^ (-90 : ℤ) := by norm_num
-  have : (7584 / 9055 : ℝ) + 1242 / 63385 = 6 / 7 := by norm_num
+  have hρmx' : (12242 / 10 ^ 6 : ℝ) * ∑ j ∈ Finset.Ico generationThreshold n,
+      (985683 / 10 ^ 6 : ℝ) ^ (j - generationThreshold) ≤ 12242 / 14317 := by
+    calc _ ≤ (12242 / 10 ^ 6 : ℝ) * (1 / (1 - 985683 / 10 ^ 6)) := by gcongr
+      _ = 12242 / 14317 := by norm_num
+  have hρc' : (1 / 10 ^ 6 : ℝ) * ∑ j ∈ Finset.Ico generationThreshold n,
+      (990386 / 10 ^ 6 : ℝ) ^ (j - generationThreshold) ≤ 1 / 9614 := by
+    calc _ ≤ (1 / 10 ^ 6 : ℝ) * (1 / (1 - 990386 / 10 ^ 6)) := by gcongr
+      _ = 1 / 9614 := by norm_num
+  have hσ' : (2 : ℝ) ^ (-78 : ℤ) * ∑ j ∈ Finset.Ico generationThreshold n,
+      (199 / 200 : ℝ) ^ (j - generationThreshold) ≤ 200 * 2 ^ (-78 : ℤ) := by
+    calc _ ≤ (2 : ℝ) ^ (-78 : ℤ) * (1 / (1 - 199 / 200)) := by gcongr
+      _ = 200 * 2 ^ (-78 : ℤ) := by norm_num
+  have : (12242 / 14317 : ℝ) + 1 / 9614 + 1899493 / 963505466 = 6 / 7 := by norm_num
   linarith
 
 /-- **Tail after `N_*`.** For every `n`, `∑_{j=N_*}^{n-1} E_j < θ_tl`. -/
