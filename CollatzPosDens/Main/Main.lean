@@ -34,6 +34,20 @@ the set counted here, since each of its elements satisfies the conjunct
 
 open Finset
 
+/-- Strict dominance of the sharpened density constant over the baseline constant:
+`1 / 2^2^2^163 < 1 / 2^2^2^146`. -/
+theorem collatzDensity_lt_e146 : collatzDensity < collatzDensityE146 :=
+  CollatzPosDens.collatzDensity_lt_e146
+
+/-- Strengthened explicit density theorem (`E_tow = 146`), ordinary clock: for every `N`, at least
+`⌊c₁₄₆ N⌋` of the `n < N` reach `1` in at most `⌊10.46 log n⌋` Collatz steps. -/
+theorem positive_density_collatz_reaches_one_e146 (N : ℕ) :
+    ⌊collatzDensityE146 * N⌋₊ ≤
+      #{n ∈ range N | ReachWithin collatz 1 n ⌊(10.46 : ℝ) * Real.log n⌋₊} :=
+  (positive_density_collatz_and_collatzAccel_reaches_one_e146 N).trans <| by
+    gcongr with n _
+    exact fun h => h.2.1
+
 /-- **The explicit density theorem**, ordinary clock: for every `N`, at least `⌊c N⌋` of the
 `n < N` reach `1` in at most `⌊10.46 log n⌋` Collatz steps. A direct corollary of the joint theorem
 `positive_density_collatz_and_collatzAccel_reaches_one`. -/

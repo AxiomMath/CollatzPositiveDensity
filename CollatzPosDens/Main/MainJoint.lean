@@ -55,13 +55,27 @@ private theorem densityDepTower_one (x : ℕ) :
   rw [Nat.cast_one, Real.one_rpow, one_mul, Rat.cast_div, Rat.cast_one, Rat.cast_pow,
     Rat.cast_ofNat]
 
-/-- `c_end(1)` is the real image of `c_ch`. -/
-private theorem collatzDensityDep_one : collatzDensityDep 1 = (collatzDensity : ℝ) :=
+/-- `c₁₄₆(1)` is the real image of `c₁₄₆`. -/
+private theorem collatzDensityDepE146_one : collatzDensityDepE146 1 = (collatzDensityE146 : ℝ) :=
   (densityDepTower_one 146 : densityDepTower 1 146 = (densityTower 146 : ℝ))
 
 /-- The natural-number floor of a rational number equals that of its real image. -/
 private theorem natFloor_ratCast_real (q : ℚ) : ⌊(q : ℝ)⌋₊ = ⌊q⌋₊ := by
   rw [← Int.floor_toNat, ← Int.floor_toNat, Rat.floor_cast]
+
+/-- Strengthened explicit density theorem (`E_tow = 146`), both clocks at once: for every `N`, at
+least `⌊c₁₄₆ N⌋` of odd starting values `n < N` reach `1` in at most `⌊10.46 log n⌋` Collatz steps
+and in at most `⌊3.4881 log n⌋` accelerated Collatz steps. -/
+theorem positive_density_collatz_and_collatzAccel_reaches_one_e146 (N : ℕ) :
+    ⌊collatzDensityE146 * N⌋₊ ≤
+    #{n ∈ range N | Odd n ∧ ReachWithin collatz 1 n ⌊(10.46 : ℝ) * Real.log n⌋₊ ∧
+      ReachWithin collatzAccel 1 n ⌊(3.4881 : ℝ) * Real.log n⌋₊} := by
+  have h := positive_density_collatz_and_collatzAccel_reaches_of_coprime_six_e146
+    (Nat.coprime_one_left 6) N
+  simp only [Nat.cast_one, div_one] at h
+  rw [collatzDensityDepE146_one] at h
+  rw [← natFloor_ratCast_real, Rat.cast_mul, Rat.cast_natCast]
+  exact h
 
 /-- **The explicit density theorem**, both clocks at once: for every `N`, at least `⌊c N⌋` of
 odd starting values `n < N` reach `1` in at most `⌊10.46 log n⌋` Collatz steps and
@@ -70,10 +84,8 @@ in at most `⌊3.4881 log n⌋` accelerated Collatz steps. -/
 theorem positive_density_collatz_and_collatzAccel_reaches_one (N : ℕ) :
     ⌊collatzDensity * N⌋₊ ≤
     #{n ∈ range N | Odd n ∧ ReachWithin collatz 1 n ⌊(10.46 : ℝ) * Real.log n⌋₊ ∧
-      ReachWithin collatzAccel 1 n ⌊(3.4881 : ℝ) * Real.log n⌋₊} := by
-  have h := positive_density_collatz_and_collatzAccel_reaches_of_coprime_six
-    (Nat.coprime_one_left 6) N
-  simp only [Nat.cast_one, div_one] at h
-  rw [collatzDensityDep_one] at h
-  rw [← natFloor_ratCast_real, Rat.cast_mul, Rat.cast_natCast]
-  exact h
+      ReachWithin collatzAccel 1 n ⌊(3.4881 : ℝ) * Real.log n⌋₊} :=
+  le_trans
+    (Nat.floor_mono
+      (mul_le_mul_of_nonneg_right CollatzPosDens.collatzDensity_lt_e146.le (Nat.cast_nonneg N)))
+    (positive_density_collatz_and_collatzAccel_reaches_one_e146 N)
