@@ -69,14 +69,14 @@ theorem PW_o_lt : PW .o < (126298127 / 1000000 : ℚ) := by
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial]
   norm_num
 
-/-- The many-white Taylor sum at the bootstrap index satisfies `87.935974 < P_W(b)`. -/
-theorem PW_b_gt : (87935974 / 1000000 : ℚ) < PW .b := by
+/-- The many-white Taylor sum at the bootstrap index satisfies `37.614469 < P_W(b)`. -/
+theorem PW_b_gt : (37614469 / 1000000 : ℚ) < PW .b := by
   rw [PW_def, xW_b]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial]
   norm_num
 
-/-- The many-white Taylor sum at the bootstrap index satisfies `P_W(b) < 87.935975`. -/
-theorem PW_b_lt : PW .b < (87935975 / 1000000 : ℚ) := by
+/-- The many-white Taylor sum at the bootstrap index satisfies `P_W(b) < 37.614470`. -/
+theorem PW_b_lt : PW .b < (37614470 / 1000000 : ℚ) := by
   rw [PW_def, xW_b]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial]
   norm_num

@@ -12,7 +12,7 @@ public import CollatzPosDens.Main.EndpointNotThreeDvd
 /-!
 # The joint density theorem for a prescribed endpoint coprime to six
 
-Let `t` be a natural number coprime to `6`, and let `D_A = 2 ^ 2 ^ 2 ^ 163` be the tower
+Let `t` be a natural number coprime to `6`, and let `D_A = 2 ^ 2 ^ 2 ^ 146` be the tower
 constant. For every `N`, at least `⌊c_end(t) · N⌋₊` of the odd integers `n ∈ {0, …, N - 1}`
 reach `t` within `⌊10.46 log (n / t)⌋₊` Collatz steps and within `⌊3.4881 log (n / t)⌋₊`
 accelerated Collatz steps, where `c_end(t) = 1 / (t ^ (25/11) · D_A)` (`collatzDensityDep`).

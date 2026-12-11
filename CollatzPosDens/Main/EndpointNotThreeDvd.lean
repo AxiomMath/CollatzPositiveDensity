@@ -14,7 +14,7 @@ public import CollatzPosDens.Main.EndpointTower
 /-!
 # The joint density theorem for an endpoint prime to three
 
-Let `t` be a natural number not divisible by `3`, let `D_A = 2 ^ 2 ^ 2 ^ 163` (`towerConstant`)
+Let `t` be a natural number not divisible by `3`, let `D_A = 2 ^ 2 ^ 2 ^ 146` (`towerConstant`)
 and `c_end(t) = 1 / (t ^ (25/11) · D_A)` (`collatzDensityDep`). For every `N`, at least
 `⌊c_end(t) · N⌋₊` of the odd integers `n ∈ {0, …, N - 1}` reach `t` within `⌊10.46 log (n / t)⌋₊`
 Collatz steps and reach the odd part `t / 2 ^ v₂(t)` of `t` within `⌊3.4881 log (n / t)⌋₊`

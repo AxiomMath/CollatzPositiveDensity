@@ -14,7 +14,7 @@ public import Mathlib.Tactic.NormNum
 # The decay exponent `A_*(ι)`
 
 For each Fourier parameter index `ι ∈ 𝔍 = {o, b}`, the decay exponent is the positive rational
-constant `A_*(ι)`, with `A_*(o) = 21193/10000` and `A_*(b) = 17/10`. It is the exponent of the
+constant `A_*(ι)`, with `A_*(o) = 21193/10000` and `A_*(b) = 56/25`. It is the exponent of the
 Fourier decay of the parameter set `ι`.
 
 ## Main definitions
@@ -24,12 +24,12 @@ Fourier decay of the parameter set `ι`.
 ## Main results
 
 * `CollatzPosDens.Aexp_o`, `CollatzPosDens.Aexp_b`: the values `A_*(o) = 21193/10000` and
-  `A_*(b) = 17/10`.
+  `A_*(b) = 56/25`.
 * `CollatzPosDens.Aexp_cast_o`, `CollatzPosDens.Aexp_cast_b`: the same values cast into any
   division ring of characteristic zero, e.g. `ℝ`.
 * `CollatzPosDens.Aexp_pos`, `CollatzPosDens.one_lt_Aexp`, `CollatzPosDens.Aexp_lt_three`: the
   bounds `0 < 1 < A_*(ι) < 3` for every `ι`.
-* `CollatzPosDens.two_lt_Aexp_o`, `CollatzPosDens.Aexp_b_lt_two`: `A_*(b) < 2 < A_*(o)`.
+* `CollatzPosDens.two_lt_Aexp`: `2 < A_*(ι)`.
 -/
 
 @[expose] public section
@@ -37,11 +37,11 @@ Fourier decay of the parameter set `ι`.
 namespace CollatzPosDens
 
 /-- The decay exponent `A_*(ι) ∈ ℚ` of the Fourier parameter set `ι`: `A_*(o) = 21193/10000` and
-`A_*(b) = 17/10`. -/
+`A_*(b) = 56/25`. -/
 @[collatz_pos_dens "def_s02_Aexp"]
 def Aexp : FIndex → ℚ
   | .o => 21193 / 10000
-  | .b => 17 / 10
+  | .b => 56 / 25
 
 /-- The value of the decay exponent at the original index. -/
 @[simp]
@@ -49,7 +49,7 @@ theorem Aexp_o : Aexp .o = 21193 / 10000 := rfl
 
 /-- The value of the decay exponent at the bootstrap index. -/
 @[simp]
-theorem Aexp_b : Aexp .b = 17 / 10 := rfl
+theorem Aexp_b : Aexp .b = 56 / 25 := rfl
 
 /-- The value of the decay exponent at the original index, cast into a division ring of
 characteristic zero. -/
@@ -60,7 +60,7 @@ theorem Aexp_cast_o {K : Type*} [DivisionRing K] [CharZero K] :
 /-- The value of the decay exponent at the bootstrap index, cast into a division ring of
 characteristic zero. -/
 theorem Aexp_cast_b {K : Type*} [DivisionRing K] [CharZero K] :
-    (Aexp .b : K) = 17 / 10 := by
+    (Aexp .b : K) = 56 / 25 := by
   simp [Aexp_b]
 
 /-- The decay exponent is positive. -/
@@ -75,10 +75,8 @@ theorem one_lt_Aexp (ι : FIndex) : 1 < Aexp ι := by
 theorem Aexp_lt_three (ι : FIndex) : Aexp ι < 3 := by
   cases ι <;> norm_num
 
-/-- The decay exponent of the original parameter set exceeds `2`. -/
-theorem two_lt_Aexp_o : 2 < Aexp .o := by norm_num
-
-/-- The decay exponent of the bootstrap parameter set is below `2`. -/
-theorem Aexp_b_lt_two : Aexp .b < 2 := by norm_num
+/-- The decay exponent exceeds `2`. -/
+theorem two_lt_Aexp (ι : FIndex) : 2 < Aexp ι := by
+  cases ι <;> norm_num
 
 end CollatzPosDens

@@ -11,7 +11,7 @@ public import Mathlib.Data.Nat.Notation
 /-!
 # The generation threshold `N_*`
 
-This file defines the generation threshold, the natural number `N_* := 9853`, and records its
+This file defines the generation threshold, the natural number `N_* := 8667`, and records its
 value and its positivity.
 
 ## Main definitions
@@ -20,7 +20,7 @@ value and its positivity.
 
 ## Main results
 
-* `CollatzPosDens.generationThreshold_def`: `N_* = 9853`.
+* `CollatzPosDens.generationThreshold_def`: `N_* = 8667`.
 * `CollatzPosDens.generationThreshold_pos`: `0 < N_*`.
 -/
 
@@ -28,12 +28,12 @@ value and its positivity.
 
 namespace CollatzPosDens
 
-/-- The generation threshold `N_* := 9853 ∈ ℕ`. -/
+/-- The generation threshold `N_* := 8667 ∈ ℕ`. -/
 @[collatz_pos_dens "def_Nstar"]
-def generationThreshold : ℕ := 9853
+def generationThreshold : ℕ := 8667
 
 /-- The value of the generation threshold. -/
-theorem generationThreshold_def : generationThreshold = 9853 := rfl
+theorem generationThreshold_def : generationThreshold = 8667 := rfl
 
 /-- The generation threshold is positive. -/
 theorem generationThreshold_pos : 0 < generationThreshold := by

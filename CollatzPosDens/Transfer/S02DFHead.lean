@@ -50,8 +50,8 @@ theorem DF_o : DF .o = 2520129694230262480456458703308924761123561210 := by
   rw [DF_def, Dstar_eq_Dsc, Dsc_o]
   norm_num
 
-/-- The exact value of `D_F(b) = 2 D_sc(b) + 6 = 2 · 267725467120047 + 6`. -/
-theorem DF_b : DF .b = 535450934240100 := by
+/-- The exact value of `D_F(b) = 2 D_sc(b) + 6`. -/
+theorem DF_b : DF .b = 8475448231905739528 := by
   rw [DF_def, Dstar_eq_Dsc, Dsc_b]
   norm_num
 
@@ -65,12 +65,11 @@ theorem DF_head_o :
   norm_num
 
 /-- **Leading digits of `D_F(b)`.**
-`1078005117737754427392000 · 2^{-27} ≤ 15 D_F(b) < 1078005117737754427392001 · 2^{-27}`; the
-left end is attained, `15 D_F(b) = 8031764013601500`. -/
+`1041463078736577273200640 · 2^{-13} ≤ 15 D_F(b) < 1041463078736577273200641 · 2^{-13}`. -/
 @[collatz_pos_dens "lem_s02_DF_head"]
 theorem DF_head_b :
-    (1078005117737754427392000 : ℚ) / 2 ^ 27 ≤ 15 * DF .b ∧
-      15 * DF .b < (1078005117737754427392001 : ℚ) / 2 ^ 27 := by
+    (1041463078736577273200640 : ℚ) / 2 ^ 13 ≤ 15 * DF .b ∧
+      15 * DF .b < (1041463078736577273200641 : ℚ) / 2 ^ 13 := by
   rw [DF_b]
   norm_num
 

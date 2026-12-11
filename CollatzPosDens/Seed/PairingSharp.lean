@@ -134,7 +134,7 @@ theorem three_pow_mul_residueHistogram_lt_Hhist {t : ℤ} (hodd : Odd t) (ht : 0
     (3 : ℝ) ^ q * residueHistogram t n q y <
       (Hhist : ℝ) * (n : ℝ) ^ (5 / 2 : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
   have hH := three_pow_mul_residueHistogram_lt hodd ht hn hq y
-  have hS := one_add_sum_cap_add_three_lt_sq_div_82 hn
+  have hS := one_add_sum_cap_add_three_lt_sq_div_79 hn
   have hn1 : 1 ≤ n := le_trans (by rw [generationThreshold_def]; norm_num) hn
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn1
   have hpow : (n : ℝ) ^ (5 / 2 : ℝ) = (n : ℝ) ^ 2 * √(n : ℝ) := by
@@ -144,21 +144,21 @@ theorem three_pow_mul_residueHistogram_lt_Hhist {t : ℤ} (hodd : Odd t) (ht : 0
     refine Real.rpow_pos_of_pos ?_ _
     exact_mod_cast growthRatio_pos
   have hsq : 0 < √(n : ℝ) := Real.sqrt_pos.2 hn0
-  have hpos : (0 : ℝ) < 97 / 128 * 37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
+  have hpos : (0 : ℝ) < 97 / 128 * 37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
     positivity
   have hn2 : (0 : ℝ) ≤ (n : ℝ) ^ 2 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by
     positivity
   rw [hpow, Hhist_cast]
   calc (3 : ℝ) ^ q * residueHistogram t n q y
-      < 97 / 128 * 37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
+      < 97 / 128 * 37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
           ∑ j ∈ Finset.range n, ((cap j : ℝ) + 3) := hH
-    _ ≤ 97 / 128 * 37170 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
-          ((n : ℝ) ^ 2 / 82) := mul_le_mul_of_nonneg_left (by linarith) hpos.le
-    _ = 1802745 / 5248 * ((n : ℝ) ^ 2 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2)) := by
+    _ ≤ 97 / 128 * 37474 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) *
+          ((n : ℝ) ^ 2 / 79) := mul_le_mul_of_nonneg_left (by linarith) hpos.le
+    _ = 1817489 / 5056 * ((n : ℝ) ^ 2 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2)) := by
         ring
-    _ ≤ 344 * ((n : ℝ) ^ 2 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2)) :=
+    _ ≤ 360 * ((n : ℝ) ^ 2 * √(n : ℝ) * (growthRatio : ℝ) ^ ((n : ℝ) / 2)) :=
         mul_le_mul_of_nonneg_right (by norm_num) hn2
-    _ = 344 * ((n : ℝ) ^ 2 * √(n : ℝ)) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by ring
+    _ = 360 * ((n : ℝ) ^ 2 * √(n : ℝ)) * (growthRatio : ℝ) ^ ((n : ℝ) / 2) := by ring
 
 /-- **Sharp pairing estimate**. For an odd positive integer `t`, `n ≥ N_*`, `q ≤ 2 b_n`,
 a set `𝓗' ⊆ 𝓗_n(t)` of central histories and `f : G_q → ℝ`,

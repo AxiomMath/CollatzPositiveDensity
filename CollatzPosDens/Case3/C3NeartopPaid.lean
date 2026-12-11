@@ -493,24 +493,25 @@ theorem chQ_le_mul_rpow_neg_chQm_of_trGap_le (ι : FIndex) {n : ℕ} {ξ : Resid
         · exact c3NeartopPaid_gate (k := 5) (j := 11) (by norm_num) (by norm_num) (by norm_num)
             (by norm_num) (by norm_num) (by norm_num)
     | b =>
-      have hA' : A ≤ 17 / 10 := by rw [Aexp_cast_b] at hA; linarith
+      have hA' : A ≤ 56 / 25 := by rw [Aexp_cast_b] at hA; linarith
+      have hω32 : (ω : ℝ) ≤ 3 / 2 * m := by rw [gapSplit_b] at hωR; linarith
       rcases le_or_gt (2 ^ 34) ω with h34 | h34
-      · refine ⟨17 / 10, 2048 / 1023, hA', by norm_num, fun r U hr hU ↦ ?_,
+      · refine ⟨56 / 25, 2048 / 1279, hA', by norm_num, fun r U hr hU ↦ ?_,
           hfin _ _ _ (999 / 1000) (by norm_num) ?_ le_rfl (hML h34)⟩
         · have := hmax r U
           push_cast at this ⊢
           rw [hu] at hr hU
           linarith
-        · exact c3NeartopPaid_gate (k := 10) (j := 17) (by norm_num) (by norm_num) (by norm_num)
+        · exact c3NeartopPaid_gate (k := 25) (j := 56) (by norm_num) (by norm_num) (by norm_num)
             (by norm_num) (by norm_num) (by norm_num)
-      · refine ⟨17 / 10, 2048 / 2045, hA', by norm_num, fun r U hr hU ↦ ?_,
+      · refine ⟨56 / 25, 2048 / 2045, hA', by norm_num, fun r U hr hU ↦ ?_,
           hfin _ _ _ (97 / 100) (by norm_num) ?_ (by norm_num) (hMS h34)⟩
         · have := hmax r U
           push_cast at this ⊢
           have h34' : (ω : ℝ) < 2 ^ 34 := by exact_mod_cast h34
           rw [hu] at hr hU
           linarith
-        · exact c3NeartopPaid_gate (k := 10) (j := 17) (by norm_num) (by norm_num) (by norm_num)
+        · exact c3NeartopPaid_gate (k := 25) (j := 56) (by norm_num) (by norm_num) (by norm_num)
             (by norm_num) (by norm_num) (by norm_num)
   set f₁ : trAtoms n → ℝ≥0∞ := fun a ↦ ENNReal.ofReal (trFreshLaw n e ω a) *
     (if (ω : ℝ) / 4 + u < (a.1.1.1 : ℝ) then 1 else 0) with hf₁

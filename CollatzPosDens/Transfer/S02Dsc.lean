@@ -61,16 +61,15 @@ namespace CollatzPosDens
 scale threshold is `D_sc(ι) = DscAux ι P_*(ι) Ω_far(ι)`. -/
 def DscAux : FIndex → ℕ → ℕ → ℕ
   | .o, p, w => 2 + p + (2 * w + 2) / 3
-  | .b, p, w => 2 + p + (w + 1) / 2
+  | .b, p, w => 2 + p + (2 * w + 2) / 3
 
 /-- The defining formula of `DscAux` at the original index. -/
 theorem DscAux_o (p w : ℕ) : DscAux .o p w = 2 + p + (2 * w + 2) / 3 := rfl
 
 /-- The defining formula of `DscAux` at the bootstrap index. -/
-theorem DscAux_b (p w : ℕ) : DscAux .b p w = 2 + p + (w + 1) / 2 := rfl
+theorem DscAux_b (p w : ℕ) : DscAux .b p w = 2 + p + (2 * w + 2) / 3 := rfl
 
-/-- The scale threshold `D_sc(o) := 2 + P_*(o) + ⌈2 Ω_far(o) / 3⌉` and
-`D_sc(b) := 2 + P_*(b) + ⌈Ω_far(b) / 2⌉`, in `ℕ`. -/
+/-- The scale threshold `D_sc(ι) := 2 + P_*(ι) + ⌈2 Ω_far(ι) / 3⌉`, in `ℕ`. -/
 @[collatz_pos_dens "def_s02_Dsc", irreducible]
 noncomputable def Dsc (ι : FIndex) : ℕ := DscAux ι (pStar ι) (omegaFar ι)
 
@@ -80,22 +79,11 @@ theorem Dsc_o_def : Dsc .o = 2 + pStar .o + (2 * omegaFar .o + 2) / 3 := by
   delta Dsc
   exact DscAux_o _ _
 
-/-- The defining formula of `D_sc(b)`, the ceiling `⌈Ω_far(b) / 2⌉` written in natural-number
-division as `(Ω_far(b) + 1) / 2`. -/
-theorem Dsc_b_def : Dsc .b = 2 + pStar .b + (omegaFar .b + 1) / 2 := by
+/-- The defining formula of `D_sc(b)`, the ceiling `⌈2 Ω_far(b) / 3⌉` written in natural-number
+division as `(2 Ω_far(b) + 2) / 3`. -/
+theorem Dsc_b_def : Dsc .b = 2 + pStar .b + (2 * omegaFar .b + 2) / 3 := by
   delta Dsc
   exact DscAux_b _ _
-
-/-- For a natural number `w`, `⌈w / 2⌉ = (w + 1) / 2`. -/
-private theorem natCeil_half_eq_dsc (w : ℕ) : ⌈(w : ℚ) / 2⌉₊ = (w + 1) / 2 := by
-  rcases Nat.even_or_odd' w with ⟨k, rfl | rfl⟩
-  · rw [show ((2 * k : ℕ) : ℚ) / 2 = (k : ℕ) by push_cast; ring, Nat.ceil_natCast]
-    omega
-  · rw [Nat.ceil_eq_iff (by omega)]
-    have h : (2 * k + 1 + 1) / 2 = k + 1 := by omega
-    rw [h]
-    push_cast
-    constructor <;> linarith
 
 /-- For a natural number `w`, `⌈2 w / 3⌉ = (2 w + 2) / 3`. -/
 private theorem natCeil_two_mul_div_three_eq_dsc (w : ℕ) :
@@ -119,9 +107,9 @@ theorem Dsc_o_eq_ceil : Dsc .o = 2 + pStar .o + ⌈2 * (omegaFar .o : ℚ) / 3�
   rw [Dsc_o_def, natCeil_two_mul_div_three_eq_dsc]
 
 /-- The defining formula of `D_sc(b)` with the ceiling over `ℚ`:
-`D_sc(b) = 2 + P_*(b) + ⌈Ω_far(b) / 2⌉`. -/
-theorem Dsc_b_eq_ceil : Dsc .b = 2 + pStar .b + ⌈(omegaFar .b : ℚ) / 2⌉₊ := by
-  rw [Dsc_b_def, natCeil_half_eq_dsc]
+`D_sc(b) = 2 + P_*(b) + ⌈2 Ω_far(b) / 3⌉`. -/
+theorem Dsc_b_eq_ceil : Dsc .b = 2 + pStar .b + ⌈2 * (omegaFar .b : ℚ) / 3⌉₊ := by
+  rw [Dsc_b_def, natCeil_two_mul_div_three_eq_dsc]
 
 /-- The defining formula of `D_sc(o)`, cast into a semiring. -/
 @[simp, norm_cast]
@@ -134,7 +122,7 @@ theorem cast_Dsc_o {R : Type*} [Semiring R] :
 /-- The defining formula of `D_sc(b)`, cast into a semiring. -/
 @[simp, norm_cast]
 theorem cast_Dsc_b {R : Type*} [Semiring R] :
-    (Dsc .b : R) = 2 + (pStar .b : R) + (((omegaFar .b + 1) / 2 : ℕ) : R) := by
+    (Dsc .b : R) = 2 + (pStar .b : R) + (((2 * omegaFar .b + 2) / 3 : ℕ) : R) := by
   rw [Dsc_b_def]
   push_cast
   rfl
@@ -171,12 +159,17 @@ theorem two_mul_omegaFar_le_three_mul_Dsc_o : 2 * omegaFar .o ≤ 3 * Dsc .o := 
   rw [Dsc_o_def]
   omega
 
+/-- At the bootstrap index, `2 Ω_far(b) ≤ 3 D_sc(b)`. -/
+theorem two_mul_omegaFar_le_three_mul_Dsc_b : 2 * omegaFar .b ≤ 3 * Dsc .b := by
+  rw [Dsc_b_def]
+  omega
+
 /-- `Ω_far(ι) ≤ 2 D_sc(ι)` at every index. -/
 theorem omegaFar_le_two_mul_Dsc (ι : FIndex) : omegaFar ι ≤ 2 * Dsc ι := by
   cases ι
   · have := two_mul_omegaFar_le_three_mul_Dsc_o
     omega
-  · rw [Dsc_b_def]
+  · have := two_mul_omegaFar_le_three_mul_Dsc_b
     omega
 
 end CollatzPosDens

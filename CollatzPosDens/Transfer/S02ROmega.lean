@@ -56,13 +56,13 @@ rational product, and `R_Ω(b) := 45 V_*(b)`. -/
 @[collatz_pos_dens "def_s02_ROmega"]
 noncomputable def ROmega : FIndex → ℕ
   | .o => ⌈(1231 / 4 : ℚ) * Vstar .o⌉₊
-  | .b => 45 * Vstar .b
+  | .b => 55 * Vstar .b
 
 /-- The defining formula of `R_Ω(o)`. -/
 theorem ROmega_o : ROmega .o = ⌈(1231 / 4 : ℚ) * Vstar .o⌉₊ := rfl
 
 /-- The defining formula of `R_Ω(b)`. -/
-theorem ROmega_b : ROmega .b = 45 * Vstar .b := rfl
+theorem ROmega_b : ROmega .b = 55 * Vstar .b := rfl
 
 /-- `R_Ω(o)` in natural-number arithmetic: `R_Ω(o) = (1231 V_*(o) + 3) / 4`. -/
 theorem ROmega_o_eq_div : ROmega .o = (1231 * Vstar .o + 3) / 4 := by

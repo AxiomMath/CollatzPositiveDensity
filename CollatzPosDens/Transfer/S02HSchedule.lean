@@ -67,43 +67,44 @@ theorem windowLength_schedule_eq_div (ι : FIndex) {i : ℕ} (hi : i ≤ rStar �
       (traceSlopeNum ι * sStar ι i + traceSlopeDen ι - 1) / traceSlopeDen ι + Hstar ι := by
   rw [windowLength_eq_div, betaStar_schedule_aux ι hi]
 
-/-- The four schedule positions `p_0(b), …, p_3(b)` at the bootstrap index. -/
+/-- The five schedule positions `p_0(b), …, p_4(b)` at the bootstrap index. -/
 private lemma sStar_values_b_schedule :
-    schedule .b 0 = 169 ∧ schedule .b 1 = 15486 ∧ schedule .b 2 = 514217 ∧
-      schedule .b 3 = 63701994 := by
+    schedule .b 0 = 169 ∧ schedule .b 1 = 25318 ∧ schedule .b 2 = 1423596 ∧
+      schedule .b 3 = 45840492 ∧ schedule .b 4 = 5678720941 := by
   have h := schedule_values_b
   simp only [rStar_b, List.ofFn_succ, List.ofFn_zero, Fin.val_zero, Fin.val_succ,
     List.cons.injEq] at h
-  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
 
-/-- The four interval sizes `S_0(b), …, S_3(b)` at the bootstrap index. -/
+/-- The five interval sizes `S_0(b), …, S_4(b)` at the bootstrap index. -/
 theorem sStar_values_b :
     List.ofFn (fun i : Fin (rStar .b + 1) => sStar .b i) =
-      [122060, 4150516, 526559232, 68399496303738880] := by
-  obtain ⟨h0, h1, h2, h3⟩ := sStar_values_b_schedule
-  have e0 : sStar .b 0 = 122060 := by rw [sStar_def, h0, Kstar_b_zero]
-  have e1 : sStar .b 1 = 4150516 := by rw [sStar_def, h1, Kstar_b_one]
-  have e2 : sStar .b 2 = 526559232 := by rw [sStar_def, h2, Kstar_b_two]
-  have e3 : sStar .b 3 = 68399496303738880 := by
-    rw [sStar_def, h3, Kstar_b_of_three_le le_rfl]
+      [204000, 11646740, 370135220, 46940664832, 6097480182250078208] := by
+  obtain ⟨h0, h1, h2, h3, h4⟩ := sStar_values_b_schedule
+  have e0 : sStar .b 0 = 204000 := by rw [sStar_def, h0, Kstar_b_zero]
+  have e1 : sStar .b 1 = 11646740 := by rw [sStar_def, h1, Kstar_b_one]
+  have e2 : sStar .b 2 = 370135220 := by rw [sStar_def, h2, Kstar_b_two]
+  have e3 : sStar .b 3 = 46940664832 := by rw [sStar_def, h3, Kstar_b_three]
+  have e4 : sStar .b 4 = 6097480182250078208 := by
+    rw [sStar_def, h4, Kstar_b_of_four_le le_rfl]
     norm_num
-  simp [List.ofFn_succ, e0, e1, e2, e3]
+  simp [List.ofFn_succ, e0, e1, e2, e3, e4]
 
-/-- The four window lengths `h_*(b, p_0(b)), …, h_*(b, p_3(b))` at the bootstrap schedule
+/-- The five window lengths `h_*(b, p_0(b)), …, h_*(b, p_4(b))` at the bootstrap schedule
 positions. -/
 theorem windowLength_schedule_values_b :
     List.ofFn (fun i : Fin (rStar .b + 1) => windowLength .b (schedule .b i)) =
-      [15148, 498562, 63187608, 8207939556449166] := by
+      [24980, 1398109, 44416727, 5632880280, 731697621870009885] := by
   have hS := sStar_values_b
   simp only [rStar_b, List.ofFn_succ, List.ofFn_zero, Fin.val_zero, Fin.val_succ,
     List.cons.injEq] at hS
-  obtain ⟨h0, h1, h2, h3, -⟩ := hS
-  have e : ∀ i : ℕ, i ≤ 3 → ∀ s : ℕ, sStar .b i = s →
+  obtain ⟨h0, h1, h2, h3, h4, -⟩ := hS
+  have e : ∀ i : ℕ, i ≤ 4 → ∀ s : ℕ, sStar .b i = s →
       windowLength .b (schedule .b i) = (3 * s + 24) / 25 + 500 := by
     intro i hi s hs
     rw [windowLength_schedule_eq_div .b hi, hs, traceSlopeNum_b, traceSlopeDen_b, Hstar_b]
     omega
   simp [List.ofFn_succ, -schedule_zero, e 0 (by decide) _ h0, e 1 (by decide) _ h1,
-    e 2 (by decide) _ h2, e 3 (by decide) _ h3]
+    e 2 (by decide) _ h2, e 3 (by decide) _ h3, e 4 (by decide) _ h4]
 
 end CollatzPosDens

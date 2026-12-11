@@ -47,8 +47,8 @@ index `ι` and `0 ≤ i < r_*(ι)`. -/
 @[collatz_pos_dens "lem_s02_S_mono"]
 theorem sStar_le_sStar_succ (ι : FIndex) {i : ℕ} (hi : i < rStar ι) :
     sStar ι i ≤ sStar ι (i + 1) := by
-  -- `S_{i+1} ≥ 268 (p_{i+1} + 1)`, from `K_{*,i+1} ≥ 268`.
-  have hK : 268 * (schedule ι (i + 1) + 1) ≤ sStar ι (i + 1) :=
+  -- `S_{i+1} ≥ 260 (p_{i+1} + 1)`, from `K_{*,i+1} ≥ 260`.
+  have hK : 260 * (schedule ι (i + 1) + 1) ≤ sStar ι (i + 1) :=
     Nat.mul_le_mul_right _ (le_Kstar_of_le_rStar ι (i := i + 1) hi)
   -- `p_{i+1} ≥ ⌈α_sc S_i⌉`, from the schedule recurrence, with `α_sc = a / d`.
   have hp := schedule_succ_eq_div ι i

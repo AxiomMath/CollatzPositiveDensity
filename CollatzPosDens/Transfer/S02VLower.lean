@@ -35,10 +35,10 @@ theorem Vstar_o : Vstar .o = 141268071302011590394 := by
     simpa using congrArg (fun l : List ℕ => l.getD 9 0) schedule_values_o
   rw [Vstar_o_eq, h]
 
-/-- The exact value of the active packing bound `V_*(b) = p_2(b) + 1`. -/
-theorem Vstar_b : Vstar .b = 514218 := by
-  have h : schedule .b 2 = 514217 := by
-    simpa using congrArg (fun l : List ℕ => l.getD 2 0) schedule_values_b
+/-- The exact value of the active packing bound `V_*(b) = p_3(b) + 1`. -/
+theorem Vstar_b : Vstar .b = 45840493 := by
+  have h : schedule .b 3 = 45840492 := by
+    simpa using congrArg (fun l : List ℕ => l.getD 3 0) schedule_values_b
   rw [Vstar_b_eq, h]
 
 /-- **Lower size of the active packing bound.** `2^{18} ≤ V_*(ι)` for every index `ι`. -/

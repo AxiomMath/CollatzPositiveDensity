@@ -56,13 +56,13 @@ theorem rpow_Aexp_lt_ccont (ι : FIndex) : (400 / 83 : ℝ) ^ (Aexp ι : ℝ) < 
     exact_mod_cast hint
   | b =>
     rw [Aexp_cast_b, ccont_cast_b]
-    have key : ((400 / 83 : ℝ) ^ ((17 / 10 : ℝ))) ^ (10 : ℕ) =
-        (400 / 83 : ℝ) ^ (17 : ℕ) := by
+    have key : ((400 / 83 : ℝ) ^ ((56 / 25 : ℝ))) ^ (25 : ℕ) =
+        (400 / 83 : ℝ) ^ (56 : ℕ) := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
       norm_num
-    have hint : (400 : ℕ) ^ 17 * 500000000 ^ 10 < 7245014059 ^ 10 * 83 ^ 17 := by
+    have hint : (400 : ℕ) ^ 56 * 5000000000 ^ 25 < 169375058411 ^ 25 * 83 ^ 56 := by
       decide +kernel
-    refine lt_of_pow_lt_pow_left₀ 10 (by positivity) ?_
+    refine lt_of_pow_lt_pow_left₀ 25 (by positivity) ?_
     rw [key, div_pow, div_pow, div_lt_div_iff₀ (by positivity) (by positivity)]
     exact_mod_cast hint
 

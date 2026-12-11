@@ -13,7 +13,7 @@ public import CollatzPosDens.Main.MainJoint
 # The explicit density theorem
 
 For every natural number `N`, at least `⌊c_ch · N⌋₊` of the integers `n ∈ {0, …, N - 1}` reach
-`1` within `⌊10.46 log n⌋₊` Collatz steps, where `c_ch = 1 / 2 ^ 2 ^ 2 ^ 163` (`collatzDensity`).
+`1` within `⌊10.46 log n⌋₊` Collatz steps, where `c_ch = 1 / 2 ^ 2 ^ 2 ^ 146` (`collatzDensity`).
 
 This is a corollary of the joint density theorem
 `positive_density_collatz_and_collatzAccel_reaches_one`: the set counted there is contained in

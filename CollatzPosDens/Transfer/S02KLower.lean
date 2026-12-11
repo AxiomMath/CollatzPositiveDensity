@@ -37,9 +37,9 @@ factors are meaningful.
 namespace CollatzPosDens
 
 /-- For every index `ι` and every `0 ≤ i ≤ r_*(ι)`, the size factor satisfies
-`K_{*,i}(ι) ≥ 268`. -/
+`K_{*,i}(ι) ≥ 260`. -/
 @[collatz_pos_dens "lem_s02_K_lower"]
-theorem le_Kstar_of_le_rStar (ι : FIndex) {i : ℕ} (_hi : i ≤ rStar ι) : 268 ≤ Kstar ι i :=
+theorem le_Kstar_of_le_rStar (ι : FIndex) {i : ℕ} (_hi : i ≤ rStar ι) : 260 ≤ Kstar ι i :=
   le_Kstar ι i
 
 end CollatzPosDens

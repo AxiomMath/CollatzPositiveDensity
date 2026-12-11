@@ -268,7 +268,7 @@ theorem markedMassUnfiltered_sub_markedMass_le {t : ℤ} (hodd : Odd t)
   have hE : 0 ≤ E := by
     simp only [E, pairingFactor, Hhist_cast]
     positivity
-  have hcard : ((Hs.image u).card : ℝ) ≤ (j : ℝ) ^ 2 / 82 := by
+  have hcard : ((Hs.image u).card : ℝ) ≤ (j : ℝ) ^ 2 / 79 := by
     obtain ⟨-, hlt⟩ := ncard_historyShift_image_lt hj X hodd ht
     have : historyShift j X t '' centralHistories t j = ((Hs.image u : Finset _) : Set ℕ) := by
       rw [coe_image, Set.Finite.coe_toFinset]
@@ -286,8 +286,8 @@ theorem markedMassUnfiltered_sub_markedMass_le {t : ℤ} (hodd : Odd t)
       (2 ^ 113 / (scale j : ℝ) ^ 6) := by positivity
   calc _ ≤ ∑ _v ∈ Hs.image u, E := sum_le_sum fun v _ => sum_filter_shift_eq_le hodd ht0 hjN X v
     _ = (Hs.image u).card * E := by rw [sum_const, nsmul_eq_mul]
-    _ ≤ (j : ℝ) ^ 2 / 82 * E := mul_le_mul_of_nonneg_right hcard hE
-    _ = 344 / 82 *
+    _ ≤ (j : ℝ) ^ 2 / 79 * E := mul_le_mul_of_nonneg_right hcard hE
+    _ = 360 / 79 *
           ((j : ℝ) ^ 2 * (j : ℝ) ^ (5 / 2 : ℝ) * (growthRatio : ℝ) ^ ((j : ℝ) / 2) *
             (2 ^ 113 / (scale j : ℝ) ^ 6)) := by
         simp only [E, pairingFactor, Hhist_cast]

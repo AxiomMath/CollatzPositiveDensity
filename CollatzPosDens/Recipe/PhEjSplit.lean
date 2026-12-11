@@ -23,8 +23,8 @@ Writing `x = 2 ^ 12 𝗀 ^ j`, the logarithmic term of `2 * mxProfile .b x`, bui
 `x ^ (-a) = 2 ^ (-12 a) 𝗀 ^ (-a j)` and `log x = 12 log 2 + j log 𝗀`. The terms involving
 `bootW = 15000000/164241` and `𝗀 ^ (-3j/2) / 2` contribute at most
 `Hhist (bootW / 2 ^ 23 + 1/2) j ^ (5/2) 𝗀 ^ (-j)`, and
-`Hhist (bootW / 2 ^ 23 + 1/2) = 154283033231/896974848 = 172.003… < 2 ^ 8`. The last term is
-bounded using `Hhist = 344 ≤ 2 ^ 9`.
+`Hhist (bootW / 2 ^ 23 + 1/2) < 2 ^ 8`. The last term is
+bounded using `Hhist = 360 ≤ 2 ^ 9`.
 
 ## Main results
 
@@ -83,7 +83,7 @@ theorem propagationMajorant_le_split (j : ℕ) :
     norm_num
   set J : ℝ := (j : ℝ) ^ (5 / 2 : ℝ) with hJ
   have hJ0 : 0 ≤ J := Real.rpow_nonneg hs0 _
-  have hH : ((Hhist : ℚ) : ℝ) = 344 := Hhist_cast
+  have hH : ((Hhist : ℚ) : ℝ) = 360 := Hhist_cast
   have hW : ((bootW : ℚ) : ℝ) = 15000000 / 164241 := by
     rw [bootW_val]; norm_num
   have hP : 0 ≤ (2 : ℝ) ^ (-29 : ℝ) := Real.rpow_nonneg (by norm_num) _
@@ -99,22 +99,22 @@ theorem propagationMajorant_le_split (j : ℕ) :
   have e4 : 0 ≤ J * ((2 : ℝ) ^ (-29 : ℝ) * (G ^ (1 / 2 : ℝ) * (2 : ℝ) ^ (-(1 / 56 : ℝ))) ^ s) :=
     mul_nonneg hJ0 (mul_nonneg hP hQ)
   have key :
-      344 * J * G ^ (s / 2) *
+      360 * J * G ^ (s / 2) *
           (2 * (18 * fourierPrefactor .b * ((2 : ℝ) ^ (-(12 * a)) * G ^ (-(a * s))) *
                 (bootU .b * (12 * Real.log 2 + s * Real.log G) + bootV .b) +
                 15000000 / 164241 * (1 / 2 ^ 24 * G ^ (-(2 * s)))) +
             1 / 2 * G ^ (-(3 * s / 2)) + (2 : ℝ) ^ (-29 : ℝ) * (2 : ℝ) ^ (-(s / 56))) =
-        36 * 344 * fourierPrefactor .b * (2 : ℝ) ^ (-(12 * a)) * J *
+        36 * 360 * fourierPrefactor .b * (2 : ℝ) ^ (-(12 * a)) * J *
             (G ^ (s / 2) * G ^ (-(a * s))) *
             (bootU .b * (12 * Real.log 2 + s * Real.log G) + bootV .b) +
-          344 * J * (2 * (15000000 / 164241) / 2 ^ 24 *
+          360 * J * (2 * (15000000 / 164241) / 2 ^ 24 *
               (G ^ (s / 2) * G ^ (-(2 * s))) +
             1 / 2 * (G ^ (s / 2) * G ^ (-(3 * s / 2)))) +
-          344 * J * ((2 : ℝ) ^ (-29 : ℝ) * (G ^ (s / 2) * (2 : ℝ) ^ (-(s / 56)))) := by
+          360 * J * ((2 : ℝ) ^ (-29 : ℝ) * (G ^ (s / 2) * (2 : ℝ) ^ (-(s / 56)))) := by
     ring
   rw [key, h1, h3, h4]
-  linear_combination (344 * (2 * (15000000 / 164241) / 2 ^ 24) : ℝ) * e2 +
-    (2 ^ 8 - 344 * (2 * (15000000 / 164241) / 2 ^ 24 + 1 / 2) : ℝ) * e3 +
-    (2 ^ 9 - 344 : ℝ) * e4
+  linear_combination (360 * (2 * (15000000 / 164241) / 2 ^ 24) : ℝ) * e2 +
+    (2 ^ 8 - 360 * (2 * (15000000 / 164241) / 2 ^ 24 + 1 / 2) : ℝ) * e3 +
+    (2 ^ 9 - 360 : ℝ) * e4
 
 end CollatzPosDens

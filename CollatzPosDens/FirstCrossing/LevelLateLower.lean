@@ -17,7 +17,7 @@ public import Mathlib.Algebra.Order.Ring.Pow
 /-!
 # A lower bound for the late levels
 
-For every `j ≥ N_*` (the generation threshold `N_* = 9853`) the residue level
+For every `j ≥ N_*` (the generation threshold `N_* = 8667`) the residue level
 `k_j = ⌊b_j / 4⌋` satisfies
 $$k_j \ge \max\bigl(n_0,\, 2^{12}\,\mathsf g^{\,j}\bigr),$$
 where `n_0 = 2^80` is the mixing gate level and `𝗀 = 101/100` is the physical growth ratio.

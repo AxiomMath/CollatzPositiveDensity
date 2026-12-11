@@ -12,7 +12,7 @@ public import CollatzPosDens.Transfer.S02Aexp
 
 For each Fourier parameter index `ι ∈ 𝔍 = {o, b}`, the profile exponent is the rational constant
 `a_mx(ι) := A_*(ι) - 1/4`, where `A_*(ι)` is the decay exponent `CollatzPosDens.Aexp`. Its values
-are `a_mx(o) = 18693/10000` and `a_mx(b) = 29/20`. It is the exponent of the propagation mixing
+are `a_mx(o) = 18693/10000` and `a_mx(b) = 199/100`. It is the exponent of the propagation mixing
 profile of the parameter set `ι`.
 
 ## Main definitions
@@ -22,7 +22,7 @@ profile of the parameter set `ι`.
 ## Main results
 
 * `CollatzPosDens.amix_o`, `CollatzPosDens.amix_b`: the values `a_mx(o) = 18693/10000` and
-  `a_mx(b) = 29/20`.
+  `a_mx(b) = 199/100`.
 * `CollatzPosDens.amix_cast_o`, `CollatzPosDens.amix_cast_b`: the same values cast into any
   division ring of characteristic zero, e.g. `ℝ`.
 * `CollatzPosDens.amix_pos`, `CollatzPosDens.one_lt_amix`, `CollatzPosDens.amix_lt_two`,
@@ -52,7 +52,7 @@ theorem amix_o : amix .o = 18693 / 10000 := by
 
 /-- The value of the profile exponent at the bootstrap index. -/
 @[simp]
-theorem amix_b : amix .b = 29 / 20 := by
+theorem amix_b : amix .b = 199 / 100 := by
   rw [amix_eq_Aexp_sub, Aexp_b]; norm_num
 
 /-- The value of the profile exponent at the original index, cast into a division ring of
@@ -64,7 +64,7 @@ theorem amix_cast_o {K : Type*} [DivisionRing K] [CharZero K] :
 /-- The value of the profile exponent at the bootstrap index, cast into a division ring of
 characteristic zero. -/
 theorem amix_cast_b {K : Type*} [DivisionRing K] [CharZero K] :
-    (amix .b : K) = 29 / 20 := by
+    (amix .b : K) = 199 / 100 := by
   simp [amix_b]
 
 /-- The profile exponent is positive. -/

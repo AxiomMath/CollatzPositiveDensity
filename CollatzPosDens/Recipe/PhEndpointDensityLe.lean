@@ -15,10 +15,10 @@ public import CollatzPosDens.Recipe.TowerExp
 /-!
 # The endpoint density in terms of the tower constant
 
-The endpoint density `c_end(t) = 1 / (t ^ (25/11) · 2 ^ 2 ^ 2 ^ 163)` is a real number, where
-`25/11 = κ_t` is the target exponent and the real number `2 ^ 2 ^ 2 ^ 163` is a natural-number
+The endpoint density `c_end(t) = 1 / (t ^ (25/11) · 2 ^ 2 ^ 2 ^ 146)` is a real number, where
+`25/11 = κ_t` is the target exponent and the real number `2 ^ 2 ^ 2 ^ 146` is a natural-number
 power of the real `2`. That power is the image in `ℝ` of the natural number
-`D_A = tow_3(E_tow) = 2 ^ 2 ^ 2 ^ E_tow`, the tower constant, with tower exponent `E_tow = 163`,
+`D_A = tow_3(E_tow) = 2 ^ 2 ^ 2 ^ E_tow`, the tower constant, with tower exponent `E_tow = 146`,
 since the cast `ℕ → ℝ` preserves powers. Hence `c_end(t) = 1 / (t ^ κ_t · D_A)`, and in
 particular `c_end(t) ≤ 1 / (t ^ κ_t · D_A)`.
 
@@ -41,7 +41,7 @@ namespace CollatzPosDens
 `c_end(t) = 1 / (t ^ κ_t · D_A)`, with `κ_t` the target exponent and `D_A` the tower constant. -/
 theorem collatzDensityDep_eq (t : ℕ) :
     collatzDensityDep t = 1 / ((t : ℝ) ^ (targetExp : ℝ) * (towerConstant : ℝ)) := by
-  have h : (towerConstant : ℝ) = (2 : ℝ) ^ 2 ^ 2 ^ 163 := by
+  have h : (towerConstant : ℝ) = (2 : ℝ) ^ 2 ^ 2 ^ 146 := by
     rw [towerConstant_def, towerExp_def, Nat.cast_pow, Nat.cast_ofNat]
   rw [h, collatzDensityDep, targetExp_cast]
 

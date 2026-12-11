@@ -68,14 +68,14 @@ private theorem log2Bstar_log_upper_o :
   linarith
 
 private theorem log2Bstar_log_lower_b :
-    (5785271875345510 / 10 ^ 16 : ℝ) ≤ log (24685979 / 13842011) := by
-  obtain ⟨h1, -⟩ := log_mem_atanh_partialSum (y := (24685979 / 13842011 : ℝ)) (by norm_num) 11
+    (5440414986270328 / 10 ^ 16 : ℝ) ≤ log (749969947 / 435280929) := by
+  obtain ⟨h1, -⟩ := log_mem_atanh_partialSum (y := (749969947 / 435280929 : ℝ)) (by norm_num) 11
   norm_num [Finset.sum_range_succ] at h1
   linarith
 
 private theorem log2Bstar_log_upper_b :
-    log (34420868 / 19300593) ≤ (5785271875345737 / 10 ^ 16 : ℝ) := by
-  obtain ⟨-, h2⟩ := log_mem_atanh_partialSum (y := (34420868 / 19300593 : ℝ)) (by norm_num) 11
+    log (1555807777 / 902987456) ≤ (5440414986270382 / 10 ^ 16 : ℝ) := by
+  obtain ⟨-, h2⟩ := log_mem_atanh_partialSum (y := (1555807777 / 902987456 : ℝ)) (by norm_num) 11
   norm_num [Finset.sum_range_succ] at h2
   linarith
 
@@ -134,35 +134,35 @@ theorem logb_two_fourierPrefactor_mem_o :
     linarith
 
 /-- **Binary logarithm of the Fourier prefactor at `ι = b`.**
-`881188851176/10^10 < log₂ B_F(b) < 881188851177/10^10`. -/
+`1473581445775/10^10 < log₂ B_F(b) < 1473581445776/10^10`. -/
 @[collatz_pos_dens "lem_s02_log2Bstar"]
 theorem logb_two_fourierPrefactor_mem_b :
-    (881188851176 / 10 ^ 10 : ℝ) < logb 2 (fourierPrefactor .b) ∧
-      logb 2 (fourierPrefactor .b) < 881188851177 / 10 ^ 10 := by
+    (1473581445775 / 10 ^ 10 : ℝ) < logb 2 (fourierPrefactor .b) ∧
+      logb 2 (fourierPrefactor .b) < 1473581445776 / 10 ^ 10 := by
   obtain ⟨l2m, l2p⟩ := log2Bstar_log_two
   have la := log2Bstar_log_lower_b
   have lb := log2Bstar_log_upper_b
   obtain ⟨hX1, hX2⟩ := DF_head_b
-  have h₁ : (1078005117737754427392000 : ℝ) / 2 ^ 27 ≤ 15 * (DF .b : ℝ) := by
+  have h₁ : (1041463078736577273200640 : ℝ) / 2 ^ 13 ≤ 15 * (DF .b : ℝ) := by
     have h := (Rat.cast_le (K := ℝ)).2 hX1
     push_cast at h
     exact h
-  have h₂ : 15 * (DF .b : ℝ) < (1078005117737754427392001 : ℝ) / 2 ^ 27 := by
+  have h₂ : 15 * (DF .b : ℝ) < (1041463078736577273200641 : ℝ) / 2 ^ 13 := by
     have h := (Rat.cast_lt (K := ℝ)).2 hX2
     push_cast at h
     exact h
-  have hY1 : (24685979 / 13842011 : ℝ) * 2 ^ 51 ≤ 15 / 2 * (DF .b : ℝ) := by
-    have : (24685979 / 13842011 : ℝ) * 2 ^ 51 ≤ (1078005117737754427392000 : ℝ) / 2 ^ 28 := by
+  have hY1 : (749969947 / 435280929 : ℝ) * 2 ^ 65 ≤ 15 / 2 * (DF .b : ℝ) := by
+    have : (749969947 / 435280929 : ℝ) * 2 ^ 65 ≤ (1041463078736577273200640 : ℝ) / 2 ^ 14 := by
       norm_num
     linarith
-  have hY2 : 15 / 2 * (DF .b : ℝ) ≤ (34420868 / 19300593 : ℝ) * 2 ^ 51 := by
-    have : (1078005117737754427392001 : ℝ) / 2 ^ 28 ≤ (34420868 / 19300593 : ℝ) * 2 ^ 51 := by
+  have hY2 : 15 / 2 * (DF .b : ℝ) ≤ (1555807777 / 902987456 : ℝ) * 2 ^ 65 := by
+    have : (1041463078736577273200641 : ℝ) / 2 ^ 14 ≤ (1555807777 / 902987456 : ℝ) * 2 ^ 65 := by
       norm_num
     linarith
   obtain ⟨hlogY1, hlogY2⟩ := log2Bstar_log_mem (by norm_num) (by norm_num) hY1 hY2
   have hl2 : (0 : ℝ) < log 2 := log_pos (by norm_num)
   have hlogB :
-      log (fourierPrefactor .b) = 17 / 10 * log (15 / 2 * (DF .b : ℝ)) := by
+      log (fourierPrefactor .b) = 56 / 25 * log (15 / 2 * (DF .b : ℝ)) := by
     rw [fourierPrefactor_def, log_rpow (fourierPrefactor_base_pos .b), Aexp_cast_b]
   push_cast at hlogY1 hlogY2
   rw [logb, hlogB]

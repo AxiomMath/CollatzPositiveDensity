@@ -80,8 +80,8 @@ theorem sq_le_omegaFar_o {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedR
   have h0 : (0 : K) ≤ (1231 / 4 : K) * Vstar .o := by positivity
   exact pow_le_pow_left₀ h0 le_ROmega_o 2
 
-/-- `Ω_far(b) = (45 V_*(b))^2`. -/
-theorem omegaFar_b : omegaFar .b = (45 * Vstar .b) ^ 2 := by
+/-- `Ω_far(b) = (55 V_*(b))^2`. -/
+theorem omegaFar_b : omegaFar .b = (55 * Vstar .b) ^ 2 := by
   rw [omegaFar_def, ROmega_b]
 
 end CollatzPosDens

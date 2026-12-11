@@ -28,10 +28,10 @@ def collatz (n : ℕ) : ℕ :=
 def ReachWithin {α : Type*} (f : α → α) (target n : α) (steps : ℕ) : Prop :=
   ∃ r ≤ steps, f^[r] n = target
 
-/-- The density constant `c = 1 / 2^2^2^163`. -/
+/-- The density constant `c = 1 / 2^2^2^146`. -/
 @[collatz_pos_dens "def_challenge_density"]
 def collatzDensity : ℚ :=
-  1 / 2 ^ 2 ^ 2 ^ 163
+  1 / 2 ^ 2 ^ 2 ^ 146
 
 section with_accel
 
@@ -45,9 +45,9 @@ end with_accel
 
 section generalized
 
-/-- The density constant `c = 1 / (t^(25/11) * 2^2^2^163)`. -/
+/-- The density constant `c = 1 / (t^(25/11) * 2^2^2^146)`. -/
 @[collatz_pos_dens "def_endpoint_density"]
 noncomputable def collatzDensityDep (t : ℕ) : ℝ :=
-  1 / (t ^ (25 / 11 : ℝ) * 2 ^ 2 ^ 2 ^ 163)
+  1 / (t ^ (25 / 11 : ℝ) * 2 ^ 2 ^ 2 ^ 146)
 
 end generalized

@@ -60,8 +60,8 @@ theorem Vstar_def (ι : FIndex) : Vstar ι = schedule ι (rStar ι - 1) + 1 := b
 theorem Vstar_o_eq : Vstar .o = schedule .o 9 + 1 := by
   rw [Vstar_def, rStar_o_sub_one]
 
-/-- `V_*(b) = p_2(b) + 1`, since `r_*(b) = 3`. -/
-theorem Vstar_b_eq : Vstar .b = schedule .b 2 + 1 := by
+/-- `V_*(b) = p_3(b) + 1`, since `r_*(b) = 4`. -/
+theorem Vstar_b_eq : Vstar .b = schedule .b 3 + 1 := by
   rw [Vstar_def, rStar_b_sub_one]
 
 /-- `V_*(ι)` is positive. -/

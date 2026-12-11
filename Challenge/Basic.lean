@@ -21,9 +21,9 @@ def collatz (n : ℕ) : ℕ :=
 def ReachWithin {α : Type*} (f : α → α) (target n : α) (steps : ℕ) : Prop :=
   ∃ r ≤ steps, f^[r] n = target
 
-/-- The density constant `c = 1 / 2^2^2^163`. -/
+/-- The density constant `c = 1 / 2^2^2^146`. -/
 def collatzDensity : ℚ :=
-  1 / 2 ^ 2 ^ 2 ^ 163
+  1 / 2 ^ 2 ^ 2 ^ 146
 
 /-- **The explicit density theorem**, ordinary clock: for every `N`, at least `⌊c N⌋` of the
 `n < N` reach `1` in at most `⌊10.46 log n⌋` Collatz steps. A direct corollary of the joint theorem
@@ -52,9 +52,9 @@ end with_accel
 
 section generalized
 
-/-- The density constant `c = 1 / (t^(25/11) * 2^2^2^163)`. -/
+/-- The density constant `c = 1 / (t^(25/11) * 2^2^2^146)`. -/
 noncomputable def collatzDensityDep (t : ℕ) : ℝ :=
-  1 / (t ^ (25 / 11 : ℝ) * 2 ^ 2 ^ 2 ^ 163)
+  1 / (t ^ (25 / 11 : ℝ) * 2 ^ 2 ^ 2 ^ 146)
 
 /-- **The generalized explicit density theorem**, both clocks at once:
 for any `t` coprime to `6`, for every `N`, at least `⌊c(t) N⌋` of odd starting values `n < N`

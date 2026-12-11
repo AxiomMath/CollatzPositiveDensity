@@ -204,7 +204,7 @@ theorem tsum_c3GoodMarginal_mul_exp_neg_trWhiteCount_le_stageRate (ι : FIndex)
     (hξ : IsResidueUnit ξ) (he : e ∈ bkPoints) {d : ℕ} (hd : 1 ≤ d) (k : ℕ) (D : Set (ℕ × ℤ))
     (S : Set ((ℕ × ℤ) × List (List ℤ × ℤ))) (hS : S ⊆ trAtoms n) (hSD : ∀ a ∈ S, a.1 ∈ D)
     (hSse : ∀ a ∈ S, ∃ i s : ℕ,
-      trStageEnd n ξ (epsStar : ℝ) 4096 d (trFreshPath e a) k d 1 = i ∧
+      trStageEnd n ξ (epsStar : ℝ) 6144 d (trFreshPath e a) k d 1 = i ∧
         trStopTime n ξ (epsStar : ℝ) (trFreshPath e a) i = some s ∧ s ≤ pStar ι - 1) :
     ∑' a : S, c3GoodMarginal ι n ξ e ((a.1.1.1 : ℤ), a.1.1.2) *
         ENNReal.ofReal (trListWeight a.1.2) *
@@ -235,41 +235,44 @@ at any time `u ≤ p_{k-1}(b)`, where `j(e) + m = ⌊n/2⌋` and `P_*(b) ≤ ⌊
 `τ_{se}(y) ≤ p_k(b) ≤ P_*(b) - 1`. -/
 theorem exists_trStageEnd_b_of_noHit {n : ℕ} {ξ : ResidueGroup n} (hξ : IsResidueUnit ξ)
     {e : ℤ × ℤ} (he : e ∈ bkPoints) {m : ℕ} (hm : bkJ e + m = ((n / 2 : ℕ) : ℤ))
-    (hP : pStar .b ≤ n / 2) {k : ℕ} (hk2 : 2 ≤ k) (hk3 : k ≤ 3)
+    (hP : pStar .b ≤ n / 2) {k : ℕ} (hk2 : 2 ≤ k) (hk4 : k ≤ 4)
     {a : (ℕ × ℤ) × List (List ℤ × ℤ)} (hlive : TrLive a.2) (hlow : a ∈ trLow .b n ξ e)
     (hbad : a ∉ trBad .b n e m) (hclr : a ∉ trClear .b n)
     (hover : ∀ u ≤ schedule .b (k - 1), ¬IsTrOversizeHit .b n ξ (epsStar : ℝ) e a u) :
-    ∃ i s : ℕ, trStageEnd n ξ (epsStar : ℝ) 4096 5 (trFreshPath e a) (k - 1) 5 1 = i ∧
+    ∃ i s : ℕ, trStageEnd n ξ (epsStar : ℝ) 6144 5 (trFreshPath e a) (k - 1) 5 1 = i ∧
       trStopTime n ξ (epsStar : ℝ) (trFreshPath e a) i = some s ∧ s ≤ pStar .b - 1 := by
   have hsch : List.ofFn (fun i : Fin (rStar .b + 1) => schedule .b i) =
-      [169, 15486, 514217, 63701994] := schedule_values_b
-  have hs1 : schedule .b 1 = 15486 := by simpa using congrArg (fun l => l.getD 1 0) hsch
-  have hs2 : schedule .b 2 = 514217 := by simpa using congrArg (fun l => l.getD 2 0) hsch
-  have hs3 : schedule .b 3 = 63701994 := by simpa using congrArg (fun l => l.getD 3 0) hsch
+      [169, 25318, 1423596, 45840492, 5678720941] := schedule_values_b
+  have hs1 : schedule .b 1 = 25318 := by simpa using congrArg (fun l => l.getD 1 0) hsch
+  have hs2 : schedule .b 2 = 1423596 := by simpa using congrArg (fun l => l.getD 2 0) hsch
+  have hs3 : schedule .b 3 = 45840492 := by simpa using congrArg (fun l => l.getD 3 0) hsch
+  have hs4 : schedule .b 4 = 5678720941 := by simpa using congrArg (fun l => l.getD 4 0) hsch
   have ht := trStageTime_b_values
   simp only [Prod.mk.injEq] at ht
-  obtain ⟨ht0, ht1, ht2⟩ := ht
-  have hh := trStageHold_b_4096
+  obtain ⟨ht0, ht1, ht2, ht3⟩ := ht
+  have hh := trStageHold_b_6144
   have hPb := pStar_b
   have hkP : schedule .b k ≤ pStar .b - 1 := by
-    have := schedule_lt_pStar .b (by rw [rStar_b]; exact hk3 : k ≤ rStar .b)
+    have := schedule_lt_pStar .b (by rw [rStar_b]; exact hk4 : k ≤ rStar .b)
     omega
-  have hC : ∀ s < k - 1, ((trStageTime .b 4096 5 s + (5 - 1) * trStageHold .b 4096 : ℕ) : ℤ) ≤
+  have hC : ∀ s < k - 1, ((trStageTime .b 6144 5 s + (5 - 1) * trStageHold .b 6144 : ℕ) : ℤ) ≤
       ((schedule .b (k - 1) : ℕ) : ℤ) := by
     intro s hs
     rw [hh]
-    have : s = 0 ∨ s = 1 := by omega
-    obtain rfl | rfl := this
-    · rw [ht0]; interval_cases k <;> simp [hs1, hs2]
+    have : s = 0 ∨ s = 1 ∨ s = 2 := by omega
+    rcases this with rfl | rfl | rfl
+    · rw [ht0]; interval_cases k <;> simp [hs1, hs2, hs3]
     · rw [ht1]; interval_cases k <;> simp_all
-  have hHs : ∀ s < k - 1, (trStageTime .b 4096 5 (s + 1) : ℤ) ≤ ((schedule .b k : ℕ) : ℤ) := by
-    intro s hs
-    have : s = 0 ∨ s = 1 := by omega
-    obtain rfl | rfl := this
-    · rw [ht1]; interval_cases k <;> simp [hs2, hs3]
     · rw [ht2]; interval_cases k <;> simp_all
+  have hHs : ∀ s < k - 1, (trStageTime .b 6144 5 (s + 1) : ℤ) ≤ ((schedule .b k : ℕ) : ℤ) := by
+    intro s hs
+    have : s = 0 ∨ s = 1 ∨ s = 2 := by omega
+    rcases this with rfl | rfl | rfl
+    · rw [ht1]; interval_cases k <;> simp [hs2, hs3, hs4]
+    · rw [ht2]; interval_cases k <;> simp_all
+    · rw [ht3]; interval_cases k <;> simp_all
   obtain ⟨i, hi, -, t, ht, htH⟩ := trStageEnd_le_trNu_and_trStopTime_le hξ he hm hP
-    (G := 4096) (d := 5) (k := k - 1) (by norm_num) (by omega) (by omega) hC hHs hlive hlow
+    (G := 6144) (d := 5) (k := k - 1) (by norm_num) (by omega) (by omega) hC hHs hlive hlow
     hbad hclr (fun u hu ↦ hover u (by exact_mod_cast hu))
   exact ⟨i, t, by exact_mod_cast hi, ht, by omega⟩
 

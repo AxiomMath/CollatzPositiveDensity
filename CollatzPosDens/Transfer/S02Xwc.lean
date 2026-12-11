@@ -45,7 +45,7 @@ theorem xW_o : xW .o = 4838645241 / 1000000000 := by
   norm_num
 
 /-- The value of the many-white exponent at the bootstrap index. -/
-theorem xW_b : xW .b = 4476609 / 1000000 := by
+theorem xW_b : xW .b = 1133559 / 312500 := by
   simp only [xW, zStar, tStar_b, Aexp_b, lc]
   norm_num
 

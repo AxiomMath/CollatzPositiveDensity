@@ -86,10 +86,11 @@ theorem schedule_values_o :
   simp only [rStar_o, List.ofFn_succ, List.ofFn_zero, Fin.val_zero, Fin.val_succ]
   rw [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10]
 
-/-- The four schedule positions `p_0(b), …, p_3(b)` at the bootstrap index. -/
+/-- The five schedule positions `p_0(b), …, p_4(b)` at the bootstrap index. -/
 @[collatz_pos_dens "lem_s02_schedule_values"]
 theorem schedule_values_b :
-    List.ofFn (fun i : Fin (rStar .b + 1) => schedule .b i) = [169, 15486, 514217, 63701994] := by
+    List.ofFn (fun i : Fin (rStar .b + 1) => schedule .b i) =
+      [169, 25318, 1423596, 45840492, 5678720941] := by
   have h0 : schedule .b 0 = 169 := rfl
   have h1 := schedule_b_succ_of_eq h0 Kstar_b_zero
   norm_num at h1
@@ -97,7 +98,9 @@ theorem schedule_values_b :
   norm_num at h2
   have h3 := schedule_b_succ_of_eq h2 Kstar_b_two
   norm_num at h3
+  have h4 := schedule_b_succ_of_eq h3 Kstar_b_three
+  norm_num at h4
   simp only [rStar_b, List.ofFn_succ, List.ofFn_zero, Fin.val_zero, Fin.val_succ]
-  rw [h0, h1, h2, h3]
+  rw [h0, h1, h2, h3, h4]
 
 end CollatzPosDens
